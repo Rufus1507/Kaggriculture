@@ -1,0 +1,182 @@
+[
+  {
+    "num_timesteps": 720,
+    "fps": 0.0,
+    "policy_loss": null,
+    "value_loss": null,
+    "entropy_loss": null,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 1440,
+    "fps": 0.0,
+    "policy_loss": -0.016141563036944716,
+    "value_loss": 0.0015470958598598373,
+    "entropy_loss": -1.7821840325991312,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 2160,
+    "fps": 0.0,
+    "policy_loss": -0.010171636294883987,
+    "value_loss": 0.0011067639591298454,
+    "entropy_loss": -1.652275284131368,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 2880,
+    "fps": 0.0,
+    "policy_loss": -0.020003593782894312,
+    "value_loss": 0.002777491809683852,
+    "entropy_loss": -1.542721085747083,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 3600,
+    "fps": 0.0,
+    "policy_loss": -0.006080793302195768,
+    "value_loss": 0.003140797291174143,
+    "entropy_loss": -1.4222126891215643,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 4320,
+    "fps": 0.0,
+    "policy_loss": -0.0037025814720739922,
+    "value_loss": 0.004002563097067953,
+    "entropy_loss": -1.3560103724400203,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 5040,
+    "fps": 0.0,
+    "policy_loss": -0.016159962125432987,
+    "value_loss": 0.0009304629944987634,
+    "entropy_loss": -1.3436554739872615,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 5760,
+    "fps": 0.0,
+    "policy_loss": -0.005056030947404603,
+    "value_loss": 0.003960380719217937,
+    "entropy_loss": -1.262196409702301,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 6480,
+    "fps": 0.0,
+    "policy_loss": -0.007232577873704334,
+    "value_loss": 0.0031818733717955184,
+    "entropy_loss": -1.156083286801974,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 7200,
+    "fps": 0.0,
+    "policy_loss": -0.004673699631045262,
+    "value_loss": 0.004247692983578115,
+    "entropy_loss": -1.117903999487559,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 7920,
+    "fps": 0.0,
+    "policy_loss": -0.00457539320923388,
+    "value_loss": 0.004168711812477947,
+    "entropy_loss": -1.0232709834973017,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 8640,
+    "fps": 0.0,
+    "policy_loss": -0.0026637836126610637,
+    "value_loss": 0.0013953844572824892,
+    "entropy_loss": -1.016762486100197,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 9360,
+    "fps": 0.0,
+    "policy_loss": -0.0010703431287159523,
+    "value_loss": 0.003455921387406609,
+    "entropy_loss": -0.9956834549705188,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 10080,
+    "fps": 0.0,
+    "policy_loss": -0.0028598219078655044,
+    "value_loss": 0.0015753885027758466,
+    "entropy_loss": -1.0034391283988953,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 10800,
+    "fps": 0.0,
+    "policy_loss": -0.004555646593992909,
+    "value_loss": 0.00047397484437775955,
+    "entropy_loss": -1.0438853700955708,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 11520,
+    "fps": 0.0,
+    "policy_loss": -0.005713689389328162,
+    "value_loss": 0.004127475116062366,
+    "entropy_loss": -0.957382208108902,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 12240,
+    "fps": 0.0,
+    "policy_loss": -0.0006839589215815068,
+    "value_loss": 0.002371224251570917,
+    "entropy_loss": -0.8809223671754202,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 12960,
+    "fps": 0.0,
+    "policy_loss": -0.005447040948395928,
+    "value_loss": 0.0018073083338094875,
+    "entropy_loss": -0.8130887975295384,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 13680,
+    "fps": 0.0,
+    "policy_loss": -0.003185319007995228,
+    "value_loss": 0.004525319645714869,
+    "entropy_loss": -0.7941391135255496,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  },
+  {
+    "num_timesteps": 14400,
+    "fps": 0.0,
+    "policy_loss": -0.005134047125466168,
+    "value_loss": 0.00021534426505240845,
+    "entropy_loss": -0.7397933527827263,
+    "ep_rew_mean": null,
+    "ep_len_mean": null
+  }
+]

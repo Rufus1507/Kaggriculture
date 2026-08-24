@@ -1,0 +1,2198 @@
+{
+  "agents": [
+    {
+      "name": "random",
+      "elo": 552.2972690046203,
+      "wins": 0,
+      "losses": 120,
+      "draws": 0,
+      "games_played": 120
+    },
+    {
+      "name": "starter",
+      "elo": 918.7130960171688,
+      "wins": 51,
+      "losses": 69,
+      "draws": 0,
+      "games_played": 120
+    },
+    {
+      "name": "v1",
+      "elo": 1435.26123588309,
+      "wins": 114,
+      "losses": 6,
+      "draws": 0,
+      "games_played": 120
+    },
+    {
+      "name": "v2",
+      "elo": 1093.7283990951207,
+      "wins": 75,
+      "losses": 45,
+      "draws": 0,
+      "games_played": 120
+    }
+  ],
+  "history": [
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 1000.0,
+      "elo_b_before": 1000.0,
+      "elo_a_after": 984.0,
+      "elo_b_after": 1016.0
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 984.0,
+      "elo_b_before": 1016.0,
+      "elo_a_after": 969.4695015289755,
+      "elo_b_after": 1030.5304984710244
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 969.4695015289755,
+      "elo_b_before": 1030.5304984710244,
+      "elo_a_after": 956.2528663663891,
+      "elo_b_after": 1043.747133633611
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 956.2528663663891,
+      "elo_b_before": 1043.747133633611,
+      "elo_a_after": 944.1990573710023,
+      "elo_b_after": 1055.8009426289977
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 944.1990573710023,
+      "elo_b_before": 1055.8009426289977,
+      "elo_a_after": 933.1687543795999,
+      "elo_b_after": 1066.8312456204
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 933.1687543795999,
+      "elo_b_before": 1066.8312456204,
+      "elo_a_after": 923.0374294577985,
+      "elo_b_after": 1076.9625705422015
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 923.0374294577985,
+      "elo_b_before": 1076.9625705422015,
+      "elo_a_after": 913.6959037914467,
+      "elo_b_after": 1086.3040962085533
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 913.6959037914467,
+      "elo_b_before": 1086.3040962085533,
+      "elo_a_after": 905.0495323668632,
+      "elo_b_after": 1094.950467633137
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 905.0495323668632,
+      "elo_b_before": 1094.950467633137,
+      "elo_a_after": 897.0167599661112,
+      "elo_b_after": 1102.983240033889
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 897.0167599661112,
+      "elo_b_before": 1102.983240033889,
+      "elo_a_after": 889.5274825963792,
+      "elo_b_after": 1110.472517403621
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 889.5274825963792,
+      "elo_b_before": 1110.472517403621,
+      "elo_a_after": 882.5214442230744,
+      "elo_b_after": 1117.4785557769258
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 882.5214442230744,
+      "elo_b_before": 1117.4785557769258,
+      "elo_a_after": 875.946775904531,
+      "elo_b_after": 1124.053224095469
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 875.946775904531,
+      "elo_b_before": 1124.053224095469,
+      "elo_a_after": 869.7587157846353,
+      "elo_b_after": 1130.2412842153647
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 869.7587157846353,
+      "elo_b_before": 1130.2412842153647,
+      "elo_a_after": 863.9185127250681,
+      "elo_b_after": 1136.081487274932
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 863.9185127250681,
+      "elo_b_before": 1136.081487274932,
+      "elo_a_after": 858.3924995921622,
+      "elo_b_after": 1141.607500407838
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 858.3924995921622,
+      "elo_b_before": 1141.607500407838,
+      "elo_a_after": 853.1513157470687,
+      "elo_b_after": 1146.8486842529314
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 853.1513157470687,
+      "elo_b_before": 1146.8486842529314,
+      "elo_a_after": 848.1692571215252,
+      "elo_b_after": 1151.830742878475
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 848.1692571215252,
+      "elo_b_before": 1151.830742878475,
+      "elo_a_after": 843.4237336047115,
+      "elo_b_after": 1156.5762663952885
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 843.4237336047115,
+      "elo_b_before": 1156.5762663952885,
+      "elo_a_after": 838.8948158212902,
+      "elo_b_after": 1161.1051841787098
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 838.8948158212902,
+      "elo_b_before": 1161.1051841787098,
+      "elo_a_after": 834.5648559791381,
+      "elo_b_after": 1165.4351440208618
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1165.4351440208618,
+      "elo_b_before": 834.5648559791381,
+      "elo_a_after": 1169.5818300587516,
+      "elo_b_after": 830.4181699412482
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1169.5818300587516,
+      "elo_b_before": 830.4181699412482,
+      "elo_a_after": 1173.559230122473,
+      "elo_b_after": 826.4407698775267
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1173.559230122473,
+      "elo_b_before": 826.4407698775267,
+      "elo_a_after": 1177.3798612640219,
+      "elo_b_after": 822.6201387359779
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1177.3798612640219,
+      "elo_b_before": 822.6201387359779,
+      "elo_a_after": 1181.0549606510194,
+      "elo_b_after": 818.9450393489803
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1181.0549606510194,
+      "elo_b_before": 818.9450393489803,
+      "elo_a_after": 1184.5946477086218,
+      "elo_b_after": 815.4053522913781
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1184.5946477086218,
+      "elo_b_before": 815.4053522913781,
+      "elo_a_after": 1188.0080623277647,
+      "elo_b_after": 811.9919376722352
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1188.0080623277647,
+      "elo_b_before": 811.9919376722352,
+      "elo_a_after": 1191.303483089934,
+      "elo_b_after": 808.6965169100661
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1191.303483089934,
+      "elo_b_before": 808.6965169100661,
+      "elo_a_after": 1194.4884287529526,
+      "elo_b_after": 805.5115712470475
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1194.4884287529526,
+      "elo_b_before": 805.5115712470475,
+      "elo_a_after": 1197.5697456688802,
+      "elo_b_after": 802.4302543311198
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1197.5697456688802,
+      "elo_b_before": 802.4302543311198,
+      "elo_a_after": 1200.5536833389638,
+      "elo_b_after": 799.4463166610363
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1200.5536833389638,
+      "elo_b_before": 799.4463166610363,
+      "elo_a_after": 1203.4459599311085,
+      "elo_b_after": 796.5540400688916
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1203.4459599311085,
+      "elo_b_before": 796.5540400688916,
+      "elo_a_after": 1206.2518192758355,
+      "elo_b_after": 793.7481807241645
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1206.2518192758355,
+      "elo_b_before": 793.7481807241645,
+      "elo_a_after": 1208.9760806036634,
+      "elo_b_after": 791.0239193963365
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1208.9760806036634,
+      "elo_b_before": 791.0239193963365,
+      "elo_a_after": 1211.6231820794512,
+      "elo_b_after": 788.3768179205487
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1211.6231820794512,
+      "elo_b_before": 788.3768179205487,
+      "elo_a_after": 1214.197219018757,
+      "elo_b_after": 785.8027809812429
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1214.197219018757,
+      "elo_b_before": 785.8027809812429,
+      "elo_a_after": 1216.7019775307147,
+      "elo_b_after": 783.2980224692852
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1216.7019775307147,
+      "elo_b_before": 783.2980224692852,
+      "elo_a_after": 1219.1409642157023,
+      "elo_b_after": 780.8590357842976
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1219.1409642157023,
+      "elo_b_before": 780.8590357842976,
+      "elo_a_after": 1221.5174324496625,
+      "elo_b_after": 778.4825675503375
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1221.5174324496625,
+      "elo_b_before": 778.4825675503375,
+      "elo_a_after": 1223.8344057067127,
+      "elo_b_after": 776.1655942932873
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1223.8344057067127,
+      "elo_b_before": 776.1655942932873,
+      "elo_a_after": 1226.094698304727,
+      "elo_b_after": 773.9053016952729
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 773.9053016952729,
+      "elo_b_before": 1000.0,
+      "elo_a_after": 767.0601267074995,
+      "elo_b_after": 1006.8451749877734
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 767.0601267074995,
+      "elo_b_before": 1006.8451749877734,
+      "elo_a_after": 760.6294507456593,
+      "elo_b_after": 1013.2758509496136
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 760.6294507456593,
+      "elo_b_before": 1013.2758509496136,
+      "elo_a_after": 754.5707927376033,
+      "elo_b_after": 1019.3345089576696
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 754.5707927376033,
+      "elo_b_before": 1019.3345089576696,
+      "elo_a_after": 748.8473301859275,
+      "elo_b_after": 1025.0579715093454
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 748.8473301859275,
+      "elo_b_before": 1025.0579715093454,
+      "elo_a_after": 743.4270286598108,
+      "elo_b_after": 1030.478273035462
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 743.4270286598108,
+      "elo_b_before": 1030.478273035462,
+      "elo_a_after": 738.2819126680172,
+      "elo_b_after": 1035.6233890272556
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 738.2819126680172,
+      "elo_b_before": 1035.6233890272556,
+      "elo_a_after": 733.3874565887157,
+      "elo_b_after": 1040.5178451065572
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 733.3874565887157,
+      "elo_b_before": 1040.5178451065572,
+      "elo_a_after": 728.7220761643036,
+      "elo_b_after": 1045.1832255309694
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 728.7220761643036,
+      "elo_b_before": 1045.1832255309694,
+      "elo_a_after": 724.2667035739695,
+      "elo_b_after": 1049.6385981213034
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 724.2667035739695,
+      "elo_b_before": 1049.6385981213034,
+      "elo_a_after": 720.0044316791126,
+      "elo_b_after": 1053.9008700161603
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 720.0044316791126,
+      "elo_b_before": 1053.9008700161603,
+      "elo_a_after": 715.9202154239989,
+      "elo_b_after": 1057.985086271274
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 715.9202154239989,
+      "elo_b_before": 1057.985086271274,
+      "elo_a_after": 712.000620462289,
+      "elo_b_after": 1061.9046812329839
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 712.000620462289,
+      "elo_b_before": 1061.9046812329839,
+      "elo_a_after": 708.2336108503519,
+      "elo_b_after": 1065.671690844921
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 708.2336108503519,
+      "elo_b_before": 1065.671690844921,
+      "elo_a_after": 704.6083691211063,
+      "elo_b_after": 1069.2969325741665
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 704.6083691211063,
+      "elo_b_before": 1069.2969325741665,
+      "elo_a_after": 701.1151432636319,
+      "elo_b_after": 1072.790158431641
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 701.1151432636319,
+      "elo_b_before": 1072.790158431641,
+      "elo_a_after": 697.7451161236377,
+      "elo_b_after": 1076.1601855716353
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 697.7451161236377,
+      "elo_b_before": 1076.1601855716353,
+      "elo_a_after": 694.4902935456569,
+      "elo_b_after": 1079.4150081496161
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 694.4902935456569,
+      "elo_b_before": 1079.4150081496161,
+      "elo_a_after": 691.343408232717,
+      "elo_b_after": 1082.5618934625559
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 691.343408232717,
+      "elo_b_before": 1082.5618934625559,
+      "elo_a_after": 688.2978368313879,
+      "elo_b_after": 1085.6074648638848
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 688.2978368313879,
+      "elo_b_before": 1085.6074648638848,
+      "elo_a_after": 685.3475281829074,
+      "elo_b_after": 1088.5577735123654
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1088.5577735123654,
+      "elo_b_before": 685.3475281829074,
+      "elo_a_after": 1091.4183606616505,
+      "elo_b_after": 682.4869410336223
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1091.4183606616505,
+      "elo_b_before": 682.4869410336223,
+      "elo_a_after": 1094.194311909518,
+      "elo_b_after": 679.7109897857546
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1094.194311909518,
+      "elo_b_before": 679.7109897857546,
+      "elo_a_after": 1096.8903045903003,
+      "elo_b_after": 677.0149971049724
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1096.8903045903003,
+      "elo_b_before": 677.0149971049724,
+      "elo_a_after": 1099.5106493008163,
+      "elo_b_after": 674.3946523944562
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1099.5106493008163,
+      "elo_b_before": 674.3946523944562,
+      "elo_a_after": 1102.0593263911433,
+      "elo_b_after": 671.8459753041292
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1102.0593263911433,
+      "elo_b_before": 671.8459753041292,
+      "elo_a_after": 1104.540018120337,
+      "elo_b_after": 669.3652835749356
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1104.540018120337,
+      "elo_b_before": 669.3652835749356,
+      "elo_a_after": 1106.9561370685956,
+      "elo_b_after": 666.949164626677
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1106.9561370685956,
+      "elo_b_before": 666.949164626677,
+      "elo_a_after": 1109.3108513071493,
+      "elo_b_after": 664.5944503881234
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1109.3108513071493,
+      "elo_b_before": 664.5944503881234,
+      "elo_a_after": 1111.6071067520152,
+      "elo_b_after": 662.2981949432575
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1111.6071067520152,
+      "elo_b_before": 662.2981949432575,
+      "elo_a_after": 1113.8476470649732,
+      "elo_b_after": 660.0576546302996
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1113.8476470649732,
+      "elo_b_before": 660.0576546302996,
+      "elo_a_after": 1116.0350314124887,
+      "elo_b_after": 657.8702702827841
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1116.0350314124887,
+      "elo_b_before": 657.8702702827841,
+      "elo_a_after": 1118.171650349073,
+      "elo_b_after": 655.7336513461998
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1118.171650349073,
+      "elo_b_before": 655.7336513461998,
+      "elo_a_after": 1120.2597400542668,
+      "elo_b_after": 653.6455616410059
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1120.2597400542668,
+      "elo_b_before": 653.6455616410059,
+      "elo_a_after": 1122.3013951208923,
+      "elo_b_after": 651.6039065743803
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1122.3013951208923,
+      "elo_b_before": 651.6039065743803,
+      "elo_a_after": 1124.2985800654646,
+      "elo_b_after": 649.6067216298079
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1124.2985800654646,
+      "elo_b_before": 649.6067216298079,
+      "elo_a_after": 1126.2531397089108,
+      "elo_b_after": 647.6521619863618
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1126.2531397089108,
+      "elo_b_before": 647.6521619863618,
+      "elo_a_after": 1128.1668085563413,
+      "elo_b_after": 645.7384931389313
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1128.1668085563413,
+      "elo_b_before": 645.7384931389313,
+      "elo_a_after": 1130.041219288035,
+      "elo_b_after": 643.8640824072374
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1130.041219288035,
+      "elo_b_before": 643.8640824072374,
+      "elo_a_after": 1131.877910459582,
+      "elo_b_after": 642.0273912356906
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1131.877910459582,
+      "elo_b_before": 642.0273912356906,
+      "elo_a_after": 1133.678333496904,
+      "elo_b_after": 640.2269681983686
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 640.2269681983686,
+      "elo_b_before": 1000.0,
+      "elo_a_after": 636.6447092730822,
+      "elo_b_after": 1003.5822589252864
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 636.6447092730822,
+      "elo_b_before": 1003.5822589252864,
+      "elo_a_after": 633.1915672528704,
+      "elo_b_after": 1007.0354009454982
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 633.1915672528704,
+      "elo_b_before": 1007.0354009454982,
+      "elo_a_after": 629.8589979675545,
+      "elo_b_after": 1010.3679702308141
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 629.8589979675545,
+      "elo_b_before": 1010.3679702308141,
+      "elo_a_after": 626.6392481036302,
+      "elo_b_after": 1013.5877200947384
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 626.6392481036302,
+      "elo_b_before": 1013.5877200947384,
+      "elo_a_after": 623.5252635165368,
+      "elo_b_after": 1016.7017046818318
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 623.5252635165368,
+      "elo_b_before": 1016.7017046818318,
+      "elo_a_after": 620.5106100708257,
+      "elo_b_after": 1019.7163581275429
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 620.5106100708257,
+      "elo_b_before": 1019.7163581275429,
+      "elo_a_after": 617.5894050689072,
+      "elo_b_after": 1022.6375631294613
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 617.5894050689072,
+      "elo_b_before": 1022.6375631294613,
+      "elo_a_after": 614.756257659483,
+      "elo_b_after": 1025.4707105388857
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 614.756257659483,
+      "elo_b_before": 1025.4707105388857,
+      "elo_a_after": 612.006216886682,
+      "elo_b_after": 1028.2207513116866
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 612.006216886682,
+      "elo_b_before": 1028.2207513116866,
+      "elo_a_after": 609.3347262619759,
+      "elo_b_after": 1030.8922419363926
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 609.3347262619759,
+      "elo_b_before": 1030.8922419363926,
+      "elo_a_after": 606.7375839224819,
+      "elo_b_after": 1033.4893842758866
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 606.7375839224819,
+      "elo_b_before": 1033.4893842758866,
+      "elo_a_after": 604.2109075887805,
+      "elo_b_after": 1036.016060609588
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 604.2109075887805,
+      "elo_b_before": 1036.016060609588,
+      "elo_a_after": 601.7511036589011,
+      "elo_b_after": 1038.4758645394675
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 601.7511036589011,
+      "elo_b_before": 1038.4758645394675,
+      "elo_a_after": 599.3548398774881,
+      "elo_b_after": 1040.8721283208806
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 599.3548398774881,
+      "elo_b_before": 1040.8721283208806,
+      "elo_a_after": 597.0190211042459,
+      "elo_b_after": 1043.2079470941228
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 597.0190211042459,
+      "elo_b_before": 1043.2079470941228,
+      "elo_a_after": 594.7407677767122,
+      "elo_b_after": 1045.4862004216566
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 594.7407677767122,
+      "elo_b_before": 1045.4862004216566,
+      "elo_a_after": 592.5173967217447,
+      "elo_b_after": 1047.7095714766242
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 592.5173967217447,
+      "elo_b_before": 1047.7095714766242,
+      "elo_a_after": 590.3464040198945,
+      "elo_b_after": 1049.8805641784743
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 590.3464040198945,
+      "elo_b_before": 1049.8805641784743,
+      "elo_a_after": 588.2254496687278,
+      "elo_b_after": 1052.0015185296409
+    },
+    {
+      "agent_a": "random",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 588.2254496687278,
+      "elo_b_before": 1052.0015185296409,
+      "elo_a_after": 586.1523438265112,
+      "elo_b_after": 1054.0746243718575
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1054.0746243718575,
+      "elo_b_before": 586.1523438265112,
+      "elo_a_after": 1056.1019337507669,
+      "elo_b_after": 584.1250344476018
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1056.1019337507669,
+      "elo_b_before": 584.1250344476018,
+      "elo_a_after": 1058.0853720520884,
+      "elo_b_after": 582.1415961462802
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1058.0853720520884,
+      "elo_b_before": 582.1415961462802,
+      "elo_a_after": 1060.026748050983,
+      "elo_b_after": 580.2002201473855
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1060.026748050983,
+      "elo_b_before": 580.2002201473855,
+      "elo_a_after": 1061.9277629978094,
+      "elo_b_after": 578.2992052005592
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1061.9277629978094,
+      "elo_b_before": 578.2992052005592,
+      "elo_a_after": 1063.7900188476715,
+      "elo_b_after": 576.4369493506972
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1063.7900188476715,
+      "elo_b_before": 576.4369493506972,
+      "elo_a_after": 1065.615025727617,
+      "elo_b_after": 574.6119424707517
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1065.615025727617,
+      "elo_b_before": 574.6119424707517,
+      "elo_a_after": 1067.404208723692,
+      "elo_b_after": 572.8227594746767
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1067.404208723692,
+      "elo_b_before": 572.8227594746767,
+      "elo_a_after": 1069.1589140600136,
+      "elo_b_after": 571.0680541383549
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1069.1589140600136,
+      "elo_b_before": 571.0680541383549,
+      "elo_a_after": 1070.880414733342,
+      "elo_b_after": 569.3465534650265
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1070.880414733342,
+      "elo_b_before": 569.3465534650265,
+      "elo_a_after": 1072.5699156591106,
+      "elo_b_after": 567.6570525392578
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1072.5699156591106,
+      "elo_b_before": 567.6570525392578,
+      "elo_a_after": 1074.2285583783478,
+      "elo_b_after": 565.9984098200207
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1074.2285583783478,
+      "elo_b_before": 565.9984098200207,
+      "elo_a_after": 1075.857425369238,
+      "elo_b_after": 564.3695428291306
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1075.857425369238,
+      "elo_b_before": 564.3695428291306,
+      "elo_a_after": 1077.4575440021183,
+      "elo_b_after": 562.7694241962503
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1077.4575440021183,
+      "elo_b_before": 562.7694241962503,
+      "elo_a_after": 1079.029890172379,
+      "elo_b_after": 561.1970780259894
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1079.029890172379,
+      "elo_b_before": 561.1970780259894,
+      "elo_a_after": 1080.575391641942,
+      "elo_b_after": 559.6515765564266
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1080.575391641942,
+      "elo_b_before": 559.6515765564266,
+      "elo_a_after": 1082.094931116668,
+      "elo_b_after": 558.1320370817004
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1082.094931116668,
+      "elo_b_before": 558.1320370817004,
+      "elo_a_after": 1083.5893490841243,
+      "elo_b_after": 556.6376191142443
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1083.5893490841243,
+      "elo_b_before": 556.6376191142443,
+      "elo_a_after": 1085.0594464335588,
+      "elo_b_after": 555.1675217648096
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1085.0594464335588,
+      "elo_b_before": 555.1675217648096,
+      "elo_a_after": 1086.5059868776714,
+      "elo_b_after": 553.720981320697
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "random",
+      "result": "win",
+      "elo_a_before": 1086.5059868776714,
+      "elo_b_before": 553.720981320697,
+      "elo_a_after": 1087.929699193748,
+      "elo_b_after": 552.2972690046203
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1226.094698304727,
+      "elo_b_before": 1133.678333496904,
+      "elo_a_after": 1205.9363800594379,
+      "elo_b_after": 1153.8366517421932
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1205.9363800594379,
+      "elo_b_before": 1153.8366517421932,
+      "elo_a_after": 1187.5549224362699,
+      "elo_b_after": 1172.2181093653612
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1187.5549224362699,
+      "elo_b_before": 1172.2181093653612,
+      "elo_a_after": 1170.8490944913756,
+      "elo_b_after": 1188.9239373102555
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1170.8490944913756,
+      "elo_b_before": 1188.9239373102555,
+      "elo_a_after": 1155.6807216461466,
+      "elo_b_after": 1204.0923101554845
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1155.6807216461466,
+      "elo_b_before": 1204.0923101554845,
+      "elo_a_after": 1141.895840280688,
+      "elo_b_after": 1217.8771915209431
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1141.895840280688,
+      "elo_b_before": 1217.8771915209431,
+      "elo_a_after": 1129.3401753335638,
+      "elo_b_after": 1230.4328564680673
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1129.3401753335638,
+      "elo_b_before": 1230.4328564680673,
+      "elo_a_after": 1117.8685854447704,
+      "elo_b_after": 1241.9044463568607
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1117.8685854447704,
+      "elo_b_before": 1241.9044463568607,
+      "elo_a_after": 1107.349741730571,
+      "elo_b_after": 1252.4232900710601
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1107.349741730571,
+      "elo_b_before": 1252.4232900710601,
+      "elo_a_after": 1097.6676434007315,
+      "elo_b_after": 1262.1053884008995
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1097.6676434007315,
+      "elo_b_before": 1262.1053884008995,
+      "elo_a_after": 1088.7213015891282,
+      "elo_b_after": 1271.051730212503
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1088.7213015891282,
+      "elo_b_before": 1271.051730212503,
+      "elo_a_after": 1080.423506911418,
+      "elo_b_after": 1279.3495248902132
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1080.423506911418,
+      "elo_b_before": 1279.3495248902132,
+      "elo_a_after": 1072.699239508096,
+      "elo_b_after": 1287.073792293535
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1072.699239508096,
+      "elo_b_before": 1287.073792293535,
+      "elo_a_after": 1065.4840309787503,
+      "elo_b_after": 1294.2890008228808
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1065.4840309787503,
+      "elo_b_before": 1294.2890008228808,
+      "elo_a_after": 1058.722431971375,
+      "elo_b_after": 1301.050599830256
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1058.722431971375,
+      "elo_b_before": 1301.050599830256,
+      "elo_a_after": 1052.3666494110682,
+      "elo_b_after": 1307.4063823905628
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1052.3666494110682,
+      "elo_b_before": 1307.4063823905628,
+      "elo_a_after": 1046.3753690729895,
+      "elo_b_after": 1313.3976627286415
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1046.3753690729895,
+      "elo_b_before": 1313.3976627286415,
+      "elo_a_after": 1040.7127553271605,
+      "elo_b_after": 1319.0602764744706
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1040.7127553271605,
+      "elo_b_before": 1319.0602764744706,
+      "elo_a_after": 1035.347609606048,
+      "elo_b_after": 1324.425422195583
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1035.347609606048,
+      "elo_b_before": 1324.425422195583,
+      "elo_a_after": 1030.2526660604235,
+      "elo_b_after": 1329.5203657412076
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1030.2526660604235,
+      "elo_b_before": 1329.5203657412076,
+      "elo_a_after": 1025.4040033360127,
+      "elo_b_after": 1334.3690284656184
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1334.3690284656184,
+      "elo_b_before": 1025.4040033360127,
+      "elo_a_after": 1338.9924783670467,
+      "elo_b_after": 1020.7805534345842
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1338.9924783670467,
+      "elo_b_before": 1020.7805534345842,
+      "elo_a_after": 1343.4093406255022,
+      "elo_b_after": 1016.3636911761289
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1343.4093406255022,
+      "elo_b_before": 1016.3636911761289,
+      "elo_a_after": 1347.6361414636924,
+      "elo_b_after": 1012.1368903379386
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1347.6361414636924,
+      "elo_b_before": 1012.1368903379386,
+      "elo_a_after": 1351.6875969210778,
+      "elo_b_after": 1008.0854348805531
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1351.6875969210778,
+      "elo_b_before": 1008.0854348805531,
+      "elo_a_after": 1355.5768561043963,
+      "elo_b_after": 1004.1961756972345
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1355.5768561043963,
+      "elo_b_before": 1004.1961756972345,
+      "elo_a_after": 1359.3157067674306,
+      "elo_b_after": 1000.4573250342002
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1359.3157067674306,
+      "elo_b_before": 1000.4573250342002,
+      "elo_a_after": 1362.9147496534163,
+      "elo_b_after": 996.8582821482145
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1362.9147496534163,
+      "elo_b_before": 996.8582821482145,
+      "elo_a_after": 1366.383546867833,
+      "elo_b_after": 993.3894849337978
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1366.383546867833,
+      "elo_b_before": 993.3894849337978,
+      "elo_a_after": 1369.7307485977933,
+      "elo_b_after": 990.0422832038377
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1369.7307485977933,
+      "elo_b_before": 990.0422832038377,
+      "elo_a_after": 1372.9642017200065,
+      "elo_b_after": 986.8088300816246
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1372.9642017200065,
+      "elo_b_before": 986.8088300816246,
+      "elo_a_after": 1376.0910432101323,
+      "elo_b_after": 983.6819885914989
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1376.0910432101323,
+      "elo_b_before": 983.6819885914989,
+      "elo_a_after": 1379.1177807550305,
+      "elo_b_after": 980.6552510466007
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1379.1177807550305,
+      "elo_b_before": 980.6552510466007,
+      "elo_a_after": 1382.0503625534702,
+      "elo_b_after": 977.7226692481611
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1382.0503625534702,
+      "elo_b_before": 977.7226692481611,
+      "elo_a_after": 1384.8942379519203,
+      "elo_b_after": 974.878793849711
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1384.8942379519203,
+      "elo_b_before": 974.878793849711,
+      "elo_a_after": 1387.6544102852545,
+      "elo_b_after": 972.1186215163767
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1387.6544102852545,
+      "elo_b_before": 972.1186215163767,
+      "elo_a_after": 1390.3354830655937,
+      "elo_b_after": 969.4375487360375
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1390.3354830655937,
+      "elo_b_before": 969.4375487360375,
+      "elo_a_after": 1392.9417004764823,
+      "elo_b_after": 966.8313313251488
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1392.9417004764823,
+      "elo_b_before": 966.8313313251488,
+      "elo_a_after": 1395.4769829764264,
+      "elo_b_after": 964.2960488252047
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1395.4769829764264,
+      "elo_b_before": 964.2960488252047,
+      "elo_a_after": 1397.9449586893354,
+      "elo_b_after": 961.8280731122958
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1397.9449586893354,
+      "elo_b_before": 961.8280731122958,
+      "elo_a_after": 1400.348991154635,
+      "elo_b_after": 959.4240406469962
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 959.4240406469962,
+      "elo_b_before": 1087.929699193748,
+      "elo_a_after": 981.0860748519574,
+      "elo_b_after": 1066.267664988787
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 981.0860748519574,
+      "elo_b_before": 1066.267664988787,
+      "elo_a_after": 968.9320786761456,
+      "elo_b_after": 1078.4216611645986
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 968.9320786761456,
+      "elo_b_before": 1078.4216611645986,
+      "elo_a_after": 989.8137200773639,
+      "elo_b_after": 1057.5400197633803
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 989.8137200773639,
+      "elo_b_before": 1057.5400197633803,
+      "elo_a_after": 976.8937181706273,
+      "elo_b_after": 1070.460021670117
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 976.8937181706273,
+      "elo_b_before": 1070.460021670117,
+      "elo_a_after": 997.1013734553744,
+      "elo_b_after": 1050.2523663853697
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 997.1013734553744,
+      "elo_b_before": 1050.2523663853697,
+      "elo_a_after": 983.530149632974,
+      "elo_b_after": 1063.8235902077702
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 983.530149632974,
+      "elo_b_before": 1063.8235902077702,
+      "elo_a_after": 971.1633469780732,
+      "elo_b_after": 1076.1903928626712
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 971.1633469780732,
+      "elo_b_before": 1076.1903928626712,
+      "elo_a_after": 959.8578882432009,
+      "elo_b_after": 1087.4958515975434
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 959.8578882432009,
+      "elo_b_before": 1087.4958515975434,
+      "elo_a_after": 981.4849367676187,
+      "elo_b_after": 1065.8688030731257
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 981.4849367676187,
+      "elo_b_before": 1065.8688030731257,
+      "elo_a_after": 969.2963076450326,
+      "elo_b_after": 1078.057432195712
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 969.2963076450326,
+      "elo_b_before": 1078.057432195712,
+      "elo_a_after": 990.1475056724843,
+      "elo_b_after": 1057.2062341682604
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 990.1475056724843,
+      "elo_b_before": 1057.2062341682604,
+      "elo_a_after": 977.1978892702182,
+      "elo_b_after": 1070.1558505705264
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 977.1978892702182,
+      "elo_b_before": 1070.1558505705264,
+      "elo_a_after": 997.3794548401747,
+      "elo_b_after": 1049.9742850005698
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 997.3794548401747,
+      "elo_b_before": 1049.9742850005698,
+      "elo_a_after": 1015.7832028928857,
+      "elo_b_after": 1031.5705369478587
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 1015.7832028928857,
+      "elo_b_before": 1031.5705369478587,
+      "elo_a_after": 1000.5097365242361,
+      "elo_b_after": 1046.8440033165084
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 1000.5097365242361,
+      "elo_b_before": 1046.8440033165084,
+      "elo_a_after": 986.6309479395987,
+      "elo_b_after": 1060.7227919011457
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 986.6309479395987,
+      "elo_b_before": 1060.7227919011457,
+      "elo_a_after": 973.9922039354808,
+      "elo_b_after": 1073.3615359052637
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 973.9922039354808,
+      "elo_b_before": 1073.3615359052637,
+      "elo_a_after": 962.4475061185077,
+      "elo_b_after": 1084.906233722237
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 962.4475061185077,
+      "elo_b_before": 1084.906233722237,
+      "elo_a_after": 951.8644568394558,
+      "elo_b_after": 1095.4892830012889
+    },
+    {
+      "agent_a": "starter",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 951.8644568394558,
+      "elo_b_before": 1095.4892830012889,
+      "elo_a_after": 942.1259523133886,
+      "elo_b_after": 1105.227787527356
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1105.227787527356,
+      "elo_b_before": 942.1259523133886,
+      "elo_a_after": 1114.2237774630612,
+      "elo_b_after": 933.1299623776835
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 1114.2237774630612,
+      "elo_b_before": 933.1299623776835,
+      "elo_a_after": 1090.5653983664276,
+      "elo_b_after": 956.788341474317
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 1090.5653983664276,
+      "elo_b_before": 956.788341474317,
+      "elo_a_after": 1068.6921577043775,
+      "elo_b_after": 978.6615821363673
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1068.6921577043775,
+      "elo_b_before": 978.6615821363673,
+      "elo_a_after": 1080.636469475708,
+      "elo_b_after": 966.7172703650366
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1080.636469475708,
+      "elo_b_before": 966.7172703650366,
+      "elo_a_after": 1091.5705525532221,
+      "elo_b_after": 955.7831872875225
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1091.5705525532221,
+      "elo_b_before": 955.7831872875225,
+      "elo_a_after": 1101.617378959963,
+      "elo_b_after": 945.7363608807817
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1101.617378959963,
+      "elo_b_before": 945.7363608807817,
+      "elo_a_after": 1110.88460700464,
+      "elo_b_after": 936.4691328361048
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1110.88460700464,
+      "elo_b_before": 936.4691328361048,
+      "elo_a_after": 1119.465487842241,
+      "elo_b_after": 927.8882519985037
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1119.465487842241,
+      "elo_b_before": 927.8882519985037,
+      "elo_a_after": 1127.4403446684216,
+      "elo_b_after": 919.913395172323
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1127.4403446684216,
+      "elo_b_before": 919.913395172323,
+      "elo_a_after": 1134.878215568219,
+      "elo_b_after": 912.4755242725256
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1134.878215568219,
+      "elo_b_before": 912.4755242725256,
+      "elo_a_after": 1141.8384457700645,
+      "elo_b_after": 905.5152940706802
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1141.8384457700645,
+      "elo_b_before": 905.5152940706802,
+      "elo_a_after": 1148.3721311874779,
+      "elo_b_after": 898.9816086532667
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1148.3721311874779,
+      "elo_b_before": 898.9816086532667,
+      "elo_a_after": 1154.523379606821,
+      "elo_b_after": 892.8303602339234
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1154.523379606821,
+      "elo_b_before": 892.8303602339234,
+      "elo_a_after": 1160.3303891119906,
+      "elo_b_after": 887.0233507287537
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1160.3303891119906,
+      "elo_b_before": 887.0233507287537,
+      "elo_a_after": 1165.8263587457002,
+      "elo_b_after": 881.5273810950441
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1165.8263587457002,
+      "elo_b_before": 881.5273810950441,
+      "elo_a_after": 1171.0402521569247,
+      "elo_b_after": 876.3134876838196
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1171.0402521569247,
+      "elo_b_before": 876.3134876838196,
+      "elo_a_after": 1175.997435797629,
+      "elo_b_after": 871.3563040431155
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 1175.997435797629,
+      "elo_b_before": 871.3563040431155,
+      "elo_a_after": 1148.7202117341546,
+      "elo_b_after": 898.6335281065899
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "win",
+      "elo_a_before": 1148.7202117341546,
+      "elo_b_before": 898.6335281065899,
+      "elo_a_after": 1154.8515725521404,
+      "elo_b_after": 892.5021672886041
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "starter",
+      "result": "loss",
+      "elo_a_before": 1154.8515725521404,
+      "elo_b_before": 892.5021672886041,
+      "elo_a_after": 1128.6406438235756,
+      "elo_b_after": 918.7130960171688
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1400.348991154635,
+      "elo_b_before": 1128.6406438235756,
+      "elo_a_after": 1405.8869789791688,
+      "elo_b_after": 1123.1026559990419
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 1405.8869789791688,
+      "elo_b_before": 1123.1026559990419,
+      "elo_a_after": 1379.1390375035398,
+      "elo_b_after": 1149.8505974746708
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1379.1390375035398,
+      "elo_b_before": 1149.8505974746708,
+      "elo_a_after": 1385.885806632894,
+      "elo_b_after": 1143.1038283453167
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1385.885806632894,
+      "elo_b_before": 1143.1038283453167,
+      "elo_a_after": 1392.228293939321,
+      "elo_b_after": 1136.7613410388897
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1392.228293939321,
+      "elo_b_before": 1136.7613410388897,
+      "elo_a_after": 1398.207607927924,
+      "elo_b_after": 1130.7820270502866
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 1398.207607927924,
+      "elo_b_before": 1130.7820270502866,
+      "elo_a_after": 1371.8594102218226,
+      "elo_b_after": 1157.130224756388
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 1371.8594102218226,
+      "elo_b_before": 1157.130224756388,
+      "elo_a_after": 1347.063216905492,
+      "elo_b_after": 1181.9264180727187
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1347.063216905492,
+      "elo_b_before": 1181.9264180727187,
+      "elo_a_after": 1355.983645816043,
+      "elo_b_after": 1173.0059891621677
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1355.983645816043,
+      "elo_b_before": 1173.0059891621677,
+      "elo_a_after": 1364.258562144265,
+      "elo_b_after": 1164.7310728339457
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "loss",
+      "elo_a_before": 1364.258562144265,
+      "elo_b_before": 1164.7310728339457,
+      "elo_a_after": 1339.9625592016564,
+      "elo_b_after": 1189.0270757765543
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1339.9625592016564,
+      "elo_b_before": 1189.0270757765543,
+      "elo_a_after": 1349.4183261029352,
+      "elo_b_after": 1179.5713088752755
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1349.4183261029352,
+      "elo_b_before": 1179.5713088752755,
+      "elo_a_after": 1358.165360086521,
+      "elo_b_after": 1170.8242748916896
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1358.165360086521,
+      "elo_b_before": 1170.8242748916896,
+      "elo_a_after": 1366.287112385691,
+      "elo_b_after": 1162.7025225925197
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1366.287112385691,
+      "elo_b_before": 1162.7025225925197,
+      "elo_a_after": 1373.855330875851,
+      "elo_b_after": 1155.1343041023597
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1373.855330875851,
+      "elo_b_before": 1155.1343041023597,
+      "elo_a_after": 1380.9316779790731,
+      "elo_b_after": 1148.0579569991376
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1380.9316779790731,
+      "elo_b_before": 1148.0579569991376,
+      "elo_a_after": 1387.56921702639,
+      "elo_b_after": 1141.4204179518206
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1387.56921702639,
+      "elo_b_before": 1141.4204179518206,
+      "elo_a_after": 1393.8137207038515,
+      "elo_b_after": 1135.1759142743592
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1393.8137207038515,
+      "elo_b_before": 1135.1759142743592,
+      "elo_a_after": 1399.704794849401,
+      "elo_b_after": 1129.2848401288097
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1399.704794849401,
+      "elo_b_before": 1129.2848401288097,
+      "elo_a_after": 1405.2768298541848,
+      "elo_b_after": 1123.7128051240259
+    },
+    {
+      "agent_a": "v1",
+      "agent_b": "v2",
+      "result": "win",
+      "elo_a_before": 1405.2768298541848,
+      "elo_b_before": 1123.7128051240259,
+      "elo_a_after": 1410.5597995677213,
+      "elo_b_after": 1118.4298354104894
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1118.4298354104894,
+      "elo_b_before": 1410.5597995677213,
+      "elo_a_after": 1113.4097056183596,
+      "elo_b_after": 1415.5799293598511
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "win",
+      "elo_a_before": 1113.4097056183596,
+      "elo_b_before": 1415.5799293598511,
+      "elo_a_after": 1140.6293810666864,
+      "elo_b_after": 1388.3602539115243
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1140.6293810666864,
+      "elo_b_before": 1388.3602539115243,
+      "elo_a_after": 1134.4305223881531,
+      "elo_b_after": 1394.5591125900576
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1134.4305223881531,
+      "elo_b_before": 1394.5591125900576,
+      "elo_a_after": 1128.5805845631346,
+      "elo_b_after": 1400.409050415076
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1128.5805845631346,
+      "elo_b_before": 1400.409050415076,
+      "elo_a_after": 1123.0457626034572,
+      "elo_b_after": 1405.9438723747535
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1123.0457626034572,
+      "elo_b_before": 1405.9438723747535,
+      "elo_a_after": 1117.796578973776,
+      "elo_b_after": 1411.1930560044348
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1117.796578973776,
+      "elo_b_before": 1411.1930560044348,
+      "elo_a_after": 1112.807230211729,
+      "elo_b_after": 1416.1824047664818
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1112.807230211729,
+      "elo_b_before": 1416.1824047664818,
+      "elo_a_after": 1108.055041424876,
+      "elo_b_after": 1420.9345935533347
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1108.055041424876,
+      "elo_b_before": 1420.9345935533347,
+      "elo_a_after": 1103.520010669179,
+      "elo_b_after": 1425.4696243090316
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1103.520010669179,
+      "elo_b_before": 1425.4696243090316,
+      "elo_a_after": 1099.1844278116555,
+      "elo_b_after": 1429.8052071665552
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1099.1844278116555,
+      "elo_b_before": 1429.8052071665552,
+      "elo_a_after": 1095.0325549623217,
+      "elo_b_after": 1433.957080015889
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1095.0325549623217,
+      "elo_b_before": 1433.957080015889,
+      "elo_a_after": 1091.050357770857,
+      "elo_b_after": 1437.9392772073536
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1091.050357770857,
+      "elo_b_before": 1437.9392772073536,
+      "elo_a_after": 1087.2252787765503,
+      "elo_b_after": 1441.7643562016603
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1087.2252787765503,
+      "elo_b_before": 1441.7643562016603,
+      "elo_a_after": 1083.546045584954,
+      "elo_b_after": 1445.4435893932566
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1083.546045584954,
+      "elo_b_before": 1445.4435893932566,
+      "elo_a_after": 1080.0025079532454,
+      "elo_b_after": 1448.9871270249653
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1080.0025079532454,
+      "elo_b_before": 1448.9871270249653,
+      "elo_a_after": 1076.5854989377888,
+      "elo_b_after": 1452.404136040422
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1076.5854989377888,
+      "elo_b_before": 1452.404136040422,
+      "elo_a_after": 1073.286716130643,
+      "elo_b_after": 1455.7029188475676
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "win",
+      "elo_a_before": 1073.286716130643,
+      "elo_b_before": 1455.7029188475676,
+      "elo_a_after": 1102.0986197217728,
+      "elo_b_after": 1426.8910152564379
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1102.0986197217728,
+      "elo_b_before": 1426.8910152564379,
+      "elo_a_after": 1097.8240082069353,
+      "elo_b_after": 1431.1656267712754
+    },
+    {
+      "agent_a": "v2",
+      "agent_b": "v1",
+      "result": "loss",
+      "elo_a_before": 1097.8240082069353,
+      "elo_b_before": 1431.1656267712754,
+      "elo_a_after": 1093.7283990951207,
+      "elo_b_after": 1435.26123588309
+    }
+  ]
+}

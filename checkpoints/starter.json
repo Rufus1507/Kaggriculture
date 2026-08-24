@@ -1,0 +1,16 @@
+{
+  "name": "starter",
+  "elo": 918.7130960171688,
+  "version": "unknown",
+  "git_hash": null,
+  "description": "Auto-saved after 120 games",
+  "created_at": "2026-08-23T12:55:56.382743+00:00",
+  "extra": {
+    "wins": 51,
+    "losses": 69,
+    "draws": 0,
+    "games_played": 120
+  },
+  "model_weights_path": null,
+  "agent_type": "rule_based"
+}

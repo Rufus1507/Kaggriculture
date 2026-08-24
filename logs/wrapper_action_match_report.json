@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 42,
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 4641.0,
+    "wrapper_money": 4736.0
+  },
+  {
+    "seed": 123,
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 5299.0,
+    "wrapper_money": 5408.0
+  },
+  {
+    "seed": 777,
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 4544.0,
+    "wrapper_money": 4908.0
+  },
+  {
+    "seed": 2024,
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 4813.0,
+    "wrapper_money": 4644.0
+  },
+  {
+    "seed": 9999,
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 4937.0,
+    "wrapper_money": 4320.0
+  }
+]

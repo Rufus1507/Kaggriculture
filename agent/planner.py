@@ -47,11 +47,12 @@ class Planner:
     4. Choose farmer action (water > harvest > plant > move)
     """
 
-    def __init__(self) -> None:
+    def __init__(self, bootstrap_mode: str = "goose_only") -> None:
         self.crop_manager  = CropManager()
         self.money_manager = MoneyManager(min_reserve=MIN_RESERVE)
         self.price_tracker = PriceTracker()
         self.livestock_manager = LivestockManager()
+        self.bootstrap_mode: str = bootstrap_mode
         self._last_pos: Optional[Tuple[int, int]] = None
         self._stuck_count: int = 0
         self._turn_count: int  = 0
@@ -218,13 +219,11 @@ class Planner:
 
     def _roi_buy_animal_orders(self, state: GameState, strategy: Dict) -> List[List]:
         """
-        Mua animal theo ROI v2 với Composite Score (Giai đoạn 4):
-        - Chỉ mua khi có chuồng trống hoặc đang có kế hoạch xây 1 chuồng
-        - Tối đa 2 con animal toàn farm để tránh quá tải lượt farmer
-        - Kiểm tra cả shed và farmer inventory để tránh mua trùng lặp
-        - Dùng composite_score (payback + turn-opportunity-cost) để chọn animal tốt nhất
+        Mua animal theo ROI v2 (Giai đoạn 4):
+        - Production default: Variant A (GOOSE bootstrap heuristic) để đảm bảo an toàn hiệu năng ($12,051).
+        - Tối đa 2 con animal toàn farm để tránh quá tải lượt farmer.
+        - Kiểm tra cả shed và farmer inventory để tránh mua trùng lặp.
         """
-        from agent.economic_model import COMPOSITE_SCORE_MIN_THRESHOLD
         if state.days_left < 10:
             return []
 
@@ -252,36 +251,56 @@ class Planner:
         empty_coops = sum(1 for _, t in state.my_farm.animal_positions() if not t.animal and t.kind == "COOP")
         empty_pastures = sum(1 for _, t in state.my_farm.animal_positions() if not t.animal and t.kind == "PASTURE")
 
-        # Lấy ranking composite score cho tất cả animals viable
-        ranked = self.livestock_manager.ranked_animals_by_roi(state, available_only=True, use_composite=True)
-
-        # 1. Nếu có COOP trống -> mua animal tốt nhất có structure COOP (thường là GOOSE)
+        # 1. Nếu có COOP trống -> mua GOOSE
         if empty_coops > (goose_in_shed + goose_in_inv):
-            for animal, score in ranked:
-                if ANIMALS[animal]["structure"] == "COOP":
-                    roi = ANIMAL_ROI_TABLE[animal]
-                    if state.money - roi.cost > 300:
-                        orders.append(["BUY_ANIMAL", animal, 1])
-                        return orders
+            roi = ANIMAL_ROI_TABLE["GOOSE"]
+            if state.money - roi.cost > 300:
+                orders.append(["BUY_ANIMAL", "GOOSE", 1])
+                return orders
 
-        # 2. Nếu có PASTURE trống -> mua animal tốt nhất có structure PASTURE
+        # 2. Nếu có PASTURE trống -> mua COW hoặc SHEEP theo ranking
         if empty_pastures > (cow_in_shed + sheep_in_shed + cow_in_inv + sheep_in_inv):
-            for animal, score in ranked:
-                if ANIMALS[animal]["structure"] == "PASTURE":
+            ranked = self.livestock_manager.ranked_animals_by_roi(state, available_only=True, use_composite=False)
+            for animal, ppd in ranked:
+                if ANIMALS[animal]["structure"] == "PASTURE" and ppd > 0:
                     roi = ANIMAL_ROI_TABLE[animal]
                     if state.money - roi.cost > 300:
                         orders.append(["BUY_ANIMAL", animal, 1])
                         return orders
 
-        # 3. Bootstrap: chưa có chuồng nào, đủ điều kiện -> mua animal composite tốt nhất
+        # 3. Bootstrap: chưa có chuồng nào -> Mặc định mua GOOSE (Variant A Production Default)
+        #    Nếu có cấu hình bootstrap_mode thì tuân theo mode đó
+        bootstrap_mode = getattr(self, "bootstrap_mode", strategy.get("bootstrap_mode", "goose_only"))
         if total_in_structures < 2 and (goose_in_shed + cow_in_shed + sheep_in_shed + goose_in_inv + cow_in_inv + sheep_in_inv) == 0:
             empty_land = len(state.my_farm.empty_unlocked_positions())
             if empty_land >= 10 and state.money > 1200 and state.days_left >= 15:
-                if ranked:
-                    best_animal, best_score = ranked[0]
-                    roi = ANIMAL_ROI_TABLE[best_animal]
+                if bootstrap_mode == "goose_only":
+                    roi = ANIMAL_ROI_TABLE["GOOSE"]
                     if state.money - roi.cost > 300:
-                        orders.append(["BUY_ANIMAL", best_animal, 1])
+                        orders.append(["BUY_ANIMAL", "GOOSE", 1])
+                elif bootstrap_mode == "ppd":
+                    ranked = self.livestock_manager.ranked_animals_by_roi(state, available_only=True, use_composite=False)
+                    if ranked:
+                        best_animal, _ = ranked[0]
+                        roi = ANIMAL_ROI_TABLE[best_animal]
+                        if state.money - roi.cost > 300:
+                            orders.append(["BUY_ANIMAL", best_animal, 1])
+                elif bootstrap_mode == "composite_v1":
+                    ranked = self.livestock_manager.ranked_animals_by_roi(state, available_only=True, use_composite=True)
+                    if ranked:
+                        best_animal, _ = ranked[0]
+                        roi = ANIMAL_ROI_TABLE[best_animal]
+                        if state.money - roi.cost > 300:
+                            orders.append(["BUY_ANIMAL", best_animal, 1])
+                elif bootstrap_mode == "composite_v2":
+                    from agent.economic_model import EconomicModel
+                    em = EconomicModel()
+                    ranked = em.ranked_animals_composite_v2(state, available_only=True)
+                    if ranked:
+                        best_animal, _ = ranked[0]
+                        roi = ANIMAL_ROI_TABLE[best_animal]
+                        if state.money - roi.cost > 300:
+                            orders.append(["BUY_ANIMAL", best_animal, 1])
 
         return orders
 

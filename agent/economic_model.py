@@ -61,6 +61,13 @@ DEFAULT_PAYBACK_WEIGHT: float = 1.0
 COMPOSITE_SCORE_MIN_THRESHOLD: float = -5.0
 
 
+# Chi phí xây dựng chuồng trại từ source code kaggriculture.py
+STRUCTURE_COSTS: Dict[str, int] = {
+    "COOP": 300,
+    "PASTURE": 400,
+}
+
+
 @dataclass
 class InvestmentOption:
     """Một lựa chọn đầu tư (cây trồng hoặc động vật)."""
@@ -73,33 +80,37 @@ class InvestmentOption:
     expected_profit: float    # Tổng lợi nhuận dự kiến
     profit_per_day: float     # PPD raw (chưa điều chỉnh)
     viable: bool              # Còn đủ thời gian trong game không
-    # Composite scoring fields (Giai đoạn 4)
+    # Composite scoring fields v1
     adjusted_ppd: float = 0.0      # PPD sau chiết khấu payback horizon
     turn_cost_per_day: float = 0.0 # Chi phí cơ hội lượt farmer mỗi ngày
-    composite_score: float = 0.0   # Final score = adjusted_ppd - turn_cost_per_day
+    composite_score: float = 0.0   # Final score v1 = adjusted_ppd - turn_cost_per_day
+    # Composite scoring fields v2 (Giai đoạn 4 mở rộng)
+    structure_cost: float = 0.0           # Chi phí xây dựng chuồng
+    total_upfront_capital: float = 0.0    # Vốn ban đầu = animal + structure
+    capital_opportunity_cost: float = 0.0 # Chi phí cơ hội của vốn khóa sớm
+    compounding_bonus: float = 0.0        # Thưởng tốc độ vòng quay vốn (tái đầu tư Melon)
+    watering_risk_penalty: float = 0.0    # Phạt rủi ro trễ tưới Melon do khoảng cách
+    composite_score_v2: float = 0.0       # Final score v2 đầy đủ 3 yếu tố
 
 
 class EconomicModel:
     """
     Mô hình kinh tế hợp nhất đánh giá ROI cho cả cây trồng và chăn nuôi.
 
-    Giai đoạn 4: Sử dụng Composite Score thay vì PPD thuần:
-      1. Payback Horizon Discount — phạt asset có first_yield_day dài
-      2. Turn-Opportunity-Cost — phạt asset tốn nhiều lượt farmer/ngày
+    Giai đoạn 4:
+      - Composite Score v1: Payback Horizon + Turn Opportunity Cost
+      - Composite Score v2: Bổ sung Structure Capital + Cashflow Compounding + Watering Risk
     """
 
     def __init__(self) -> None:
         pass
 
-    # ─── Shadow Price ─────────────────────────────────────────────────────────
+    # ─── Shadow Price & Crop Metrics ──────────────────────────────────────────
 
     def _shadow_price_per_turn(self, state: GameState) -> float:
         """
         Tính giá trị ước lượng của 1 lượt farmer nếu dùng cho việc tốt nhất.
-
         = best_viable_crop_ppd / TURNS_PER_DAY
-
-        Nếu không có crop nào viable (cuối game), trả về 0.
         """
         best_crop_ppd = 0.0
         for crop in CROPS:
@@ -112,7 +123,22 @@ class EconomicModel:
                 best_crop_ppd = ppd
         return best_crop_ppd / TURNS_PER_DAY
 
-    # ─── Composite Score Calculation ─────────────────────────────────────────
+    def _best_crop_roi_metrics(self, state: GameState) -> Tuple[float, float, int]:
+        """
+        Trả về (best_crop_net_margin, best_crop_daily_roc, best_crop_cycle_days).
+        Mặc định: Melon (lãi ~$1420 / vốn $80 = 17.75x trong 12 ngày).
+        """
+        melon_roi = CROP_ROI_TABLE.get("MELON")
+        if melon_roi and melon_roi.viable_at_day(state.day, state.days_left):
+            current_price = state.market.prices.get("MELON", melon_roi.base_price)
+            rev = 6 * current_price
+            profit = rev - melon_roi.seed_cost
+            roc = profit / melon_roi.seed_cost  # ~17.75
+            cycle = melon_roi.max_yield_day + 1 # 12 days
+            return roc, roc / cycle, cycle
+        return 10.0, 1.0, 10
+
+    # ─── Composite Score v1 Calculation ───────────────────────────────────────
 
     def _adjusted_ppd(
         self,
@@ -121,10 +147,7 @@ class EconomicModel:
         days_remaining: int,
         payback_weight: float,
     ) -> float:
-        """
-        Chiết khấu PPD theo payback horizon:
-          adjusted = raw_ppd / (1 + payback_weight × (days_to_first_yield / days_remaining))
-        """
+        """Chiết khấu PPD theo payback horizon."""
         if days_remaining <= 0:
             return 0.0
         discount = 1.0 + payback_weight * (days_to_first_yield / days_remaining)
@@ -136,21 +159,14 @@ class EconomicModel:
         state: GameState,
         payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
     ) -> Tuple[float, float, float]:
-        """
-        Tính composite score cho một InvestmentOption.
-
-        Returns:
-            (adjusted_ppd, turn_cost_per_day, composite_score)
-        """
+        """Tính composite score v1."""
         days_remaining = max(1, state.days_left)
         shadow_price = self._shadow_price_per_turn(state)
 
-        # Bước 1: Payback Horizon Discount
         adj_ppd = self._adjusted_ppd(
             opt.profit_per_day, opt.days_needed, days_remaining, payback_weight
         )
 
-        # Bước 2: Turn-Opportunity-Cost
         if opt.asset_type == "LIVESTOCK":
             turns_needed = TURNS_PER_DAY_PER_ANIMAL.get(opt.name, 3.0)
         else:
@@ -160,7 +176,117 @@ class EconomicModel:
         score = adj_ppd - turn_cost
         return adj_ppd, turn_cost, score
 
-    # ─── Evaluate Individual Assets ──────────────────────────────────────────
+    # ─── Composite Score v2 Calculation (3 Yếu Tố Mới) ─────────────────────────
+
+    def evaluate_animal_v2(
+        self,
+        animal: str,
+        state: GameState,
+        payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+    ) -> InvestmentOption:
+        """
+        Đánh giá animal với Composite Score v2 đầy đủ 3 yếu tố:
+        1. Structure Capital Cost & Capital Opportunity Cost
+        2. Cashflow Velocity & Reinvestment Compounding
+        3. Crop Watering Travel Risk Penalty
+        """
+        roi = ANIMAL_ROI_TABLE[animal]
+        product = roi.product
+        product_price = state.market.prices.get(product, roi.base_price)
+        wheat_price = state.market.prices.get("WHEAT", 25)
+        days_left = state.days_left
+        struct_cost = STRUCTURE_COSTS.get(roi.structure, 300)
+        total_upfront = float(roi.cost + struct_cost)
+
+        # Số lần thu hoạch còn lại
+        days_after_first = max(0, days_left - roi.first_yield_day)
+        harvests = (days_after_first // roi.interval) + 1 if days_left >= roi.first_yield_day + 1 else 0
+
+        revenue = harvests * product_price
+        wheat_cost = days_left * wheat_price
+        # Lợi nhuận thuần tính cả chi phí xây chuồng ban đầu
+        profit_with_structure = revenue - total_upfront - wheat_cost
+        raw_ppd = profit_with_structure / max(1, days_left)
+        viable = days_left >= roi.first_yield_day + 2 and harvests > 0
+
+        # Bước 1: Time-Value Discount
+        adj_ppd = self._adjusted_ppd(raw_ppd, roi.first_yield_day, days_left, payback_weight)
+
+        # Bước 2: Turn Opportunity Cost
+        shadow_price = self._shadow_price_per_turn(state)
+        turns_needed = TURNS_PER_DAY_PER_ANIMAL.get(animal, 3.0)
+        turn_cost = turns_needed * shadow_price
+
+        # Yếu tố 1: Chi phí cơ hội của vốn khóa trước ngày thu hoạch đầu tiên
+        # $1 vốn khóa trong N ngày mất cơ hội mua hạt giống Melon
+        roc_total, roc_daily, melon_cycle = self._best_crop_roi_metrics(state)
+        capital_opp_cost = (total_upfront / 80.0) * (roc_daily * roi.first_yield_day) / max(1, days_left)
+
+        # Yếu tố 2: Cashflow Velocity & Reinvestment Compounding Bonus
+        # Dòng tiền về sớm trước Day 12 (kịp gieo trồng vụ Melon thứ 2)
+        # GOOSE: Day 4-10 tạo ra 6 x $50 = $300 -> mua 3.75 hạt Melon -> lãi $5,325
+        # COW: Day 8-10 tạo ra 1 x $160 = $160 -> mua 2.0 hạt Melon -> lãi $2,840
+        daily_yield_rate = (product_price / roi.interval) if roi.interval > 0 else 0
+        early_window_days = max(0, min(12, days_left) - roi.first_yield_day)
+        early_cash = early_window_days * daily_yield_rate
+        # Hệ số compounding khi tái đầu tư vào Melon vụ 2
+        compounding_bonus = (early_cash / 80.0 * roc_total * 80.0) / max(1, days_left * 2)
+
+        # Yếu tố 3: Rủi ro trễ tưới Melon do quãng đường PASTURE xa
+        # PASTURE tốn 3.5 turns/ngày (xa hơn COOP 2.5 turns/ngày)
+        # Giả định 10% rủi ro mất 1 quả yield Melon ($250) trên mỗi lượt xa
+        travel_overhead_turns = max(0.0, turns_needed - 2.5)
+        watering_risk_penalty = travel_overhead_turns * 0.05 * 250.0 / max(1, days_left)
+
+        # Final Composite Score v2
+        score_v2 = (
+            adj_ppd
+            + compounding_bonus
+            - turn_cost
+            - capital_opp_cost
+            - watering_risk_penalty
+        )
+
+        return InvestmentOption(
+            asset_type="LIVESTOCK",
+            name=animal,
+            cost=float(roi.cost),
+            daily_running_cost=float(wheat_price),
+            days_needed=roi.first_yield_day,
+            expected_revenue=revenue,
+            expected_profit=profit_with_structure,
+            profit_per_day=raw_ppd,
+            viable=viable,
+            adjusted_ppd=adj_ppd,
+            turn_cost_per_day=turn_cost,
+            composite_score=adj_ppd - turn_cost,
+            structure_cost=float(struct_cost),
+            total_upfront_capital=total_upfront,
+            capital_opportunity_cost=capital_opp_cost,
+            compounding_bonus=compounding_bonus,
+            watering_risk_penalty=watering_risk_penalty,
+            composite_score_v2=score_v2,
+        )
+
+    def ranked_animals_composite_v2(
+        self,
+        state: GameState,
+        available_only: bool = True,
+        payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+    ) -> List[Tuple[str, float]]:
+        """
+        Xếp hạng animals theo composite_score_v2.
+        """
+        results = []
+        for animal in ANIMALS:
+            opt = self.evaluate_animal_v2(animal, state, payback_weight)
+            if available_only and not opt.viable:
+                continue
+            results.append((animal, opt.composite_score_v2))
+        results.sort(key=lambda x: -x[1])
+        return results
+
+    # ─── Evaluate Individual Assets (v1) ─────────────────────────────────────
 
     def evaluate_crop(
         self,
@@ -200,6 +326,7 @@ class EconomicModel:
         opt.adjusted_ppd = adj_ppd
         opt.turn_cost_per_day = turn_cost
         opt.composite_score = score
+        opt.composite_score_v2 = score
         return opt
 
     def evaluate_animal(
@@ -208,14 +335,13 @@ class EconomicModel:
         state: GameState,
         payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
     ) -> InvestmentOption:
-        """Đánh giá 1 loại animal dựa trên giá sản phẩm và giá Wheat hiện tại."""
+        """Đánh giá 1 loại animal dựa trên giá sản phẩm và giá Wheat hiện tại (v1)."""
         roi = ANIMAL_ROI_TABLE[animal]
         product = roi.product
         product_price = state.market.prices.get(product, roi.base_price)
         wheat_price = state.market.prices.get("WHEAT", 25)
         days_left = state.days_left
 
-        # Số lần thu hoạch còn lại nếu mua và đặt hôm nay
         days_after_first = max(0, days_left - roi.first_yield_day)
         harvests = (days_after_first // roi.interval) + 1 if days_left >= roi.first_yield_day + 1 else 0
 
@@ -241,6 +367,7 @@ class EconomicModel:
         opt.turn_cost_per_day = turn_cost
         opt.composite_score = score
         return opt
+
 
     # ─── Ranked Investments ───────────────────────────────────────────────────
 

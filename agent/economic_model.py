@@ -1,8 +1,13 @@
 """
-agent/economic_model.py — Mô hình kinh tế hợp nhất (Crop + Livestock) cho Agent v2 (Giai đoạn 3).
+agent/economic_model.py — Mô hình kinh tế hợp nhất (Crop + Livestock) cho Agent v2 (Giai đoạn 3/4).
 
-So sánh lợi nhuận của CẢ CÂY TRỒNG VÀ ĐỘNG VẬT trên cùng một thang đo (profit_per_day):
-  profit_per_day = (expected_revenue - input_cost) / time_horizon
+So sánh lợi nhuận của CẢ CÂY TRỒNG VÀ ĐỘNG VẬT trên cùng một thang đo.
+
+Công thức Composite Score (Giai đoạn 4):
+  adjusted_ppd = raw_ppd / (1 + payback_weight × (days_to_first_yield / days_remaining))
+  shadow_price_per_turn = best_crop_ppd / TURNS_PER_DAY  (dynamic từ best viable crop)
+  turn_cost_per_day = turns_per_day_for_asset × shadow_price_per_turn
+  composite_score = adjusted_ppd - turn_cost_per_day
 
 Các tham số lấy trực tiếp từ source code kaggriculture.py:
   Crops:
@@ -20,7 +25,7 @@ Các tham số lấy trực tiếp từ source code kaggriculture.py:
 
 from __future__ import annotations
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from agent.state import CROPS, ANIMALS, PRODUCTS, GameState
@@ -32,30 +37,137 @@ logger = logging.getLogger("kaggriculture.economic_model")
 # Land expansion prices (từ source code dòng 97)
 LAND_PRICES = [1000, 2000, 4000]
 
+# Số turns/ngày farmer cần để duy trì 1 con animal (FEED + CARE + di chuyển trung bình).
+# Conservative estimate: GOOSE trên COOP nhỏ hơn, COW/SHEEP trên PASTURE xa hơn.
+TURNS_PER_DAY_PER_ANIMAL: Dict[str, float] = {
+    "GOOSE": 2.5,   # FEED(1) + CARE(1) + move(0.5 avg)
+    "COW":   3.5,   # FEED(1) + CARE(1) + move(1.5 avg, PASTURE thường xa hơn)
+    "SHEEP": 3.0,   # FEED(1) + CARE(1) + move(1.0 avg)
+}
+
+# Số turns/ngày farmer cần để duy trì 1 ô crop (tưới nước)
+TURNS_PER_DAY_PER_CROP: Dict[str, float] = {
+    "WHEAT": 1.0, "CARROT": 1.0, "TOMATO": 1.0,
+    "STRAWBERRY": 1.0, "MELON": 1.0,
+}
+
+# Tổng số turns trong 1 ngày game
+TURNS_PER_DAY: int = 24
+
+# Payback weight mặc định (backtest với 0.5, 1.0, 2.0)
+DEFAULT_PAYBACK_WEIGHT: float = 1.0
+
+# Chỉ recommend asset nếu composite_score > threshold (tránh bỏ qua hoàn toàn khi scores âm)
+COMPOSITE_SCORE_MIN_THRESHOLD: float = -5.0
+
 
 @dataclass
 class InvestmentOption:
     """Một lựa chọn đầu tư (cây trồng hoặc động vật)."""
-    asset_type: str        # "CROP" hoặc "LIVESTOCK"
-    name: str              # "TOMATO", "GOOSE", etc.
-    cost: float            # Chi phí ban đầu (seed hoặc animal)
-    daily_running_cost: float  # Chi phí duy trì mỗi ngày (0 cho crop, ~25 cho animal)
-    days_needed: int       # Số ngày từ khi đầu tư đến khi bắt đầu có doanh thu
-    expected_revenue: float # Tổng doanh thu dự kiến
-    expected_profit: float  # Tổng lợi nhuận dự kiến
-    profit_per_day: float   # Lợi nhuận trên ngày
-    viable: bool           # Còn đủ thời gian trong game không
+    asset_type: str           # "CROP" hoặc "LIVESTOCK"
+    name: str                 # "TOMATO", "GOOSE", etc.
+    cost: float               # Chi phí ban đầu (seed hoặc animal)
+    daily_running_cost: float # Chi phí duy trì mỗi ngày (0 cho crop, ~25 cho animal)
+    days_needed: int          # Số ngày từ khi đầu tư đến khi bắt đầu có doanh thu
+    expected_revenue: float   # Tổng doanh thu dự kiến
+    expected_profit: float    # Tổng lợi nhuận dự kiến
+    profit_per_day: float     # PPD raw (chưa điều chỉnh)
+    viable: bool              # Còn đủ thời gian trong game không
+    # Composite scoring fields (Giai đoạn 4)
+    adjusted_ppd: float = 0.0      # PPD sau chiết khấu payback horizon
+    turn_cost_per_day: float = 0.0 # Chi phí cơ hội lượt farmer mỗi ngày
+    composite_score: float = 0.0   # Final score = adjusted_ppd - turn_cost_per_day
 
 
 class EconomicModel:
     """
     Mô hình kinh tế hợp nhất đánh giá ROI cho cả cây trồng và chăn nuôi.
+
+    Giai đoạn 4: Sử dụng Composite Score thay vì PPD thuần:
+      1. Payback Horizon Discount — phạt asset có first_yield_day dài
+      2. Turn-Opportunity-Cost — phạt asset tốn nhiều lượt farmer/ngày
     """
 
     def __init__(self) -> None:
         pass
 
-    def evaluate_crop(self, crop: str, state: GameState) -> InvestmentOption:
+    # ─── Shadow Price ─────────────────────────────────────────────────────────
+
+    def _shadow_price_per_turn(self, state: GameState) -> float:
+        """
+        Tính giá trị ước lượng của 1 lượt farmer nếu dùng cho việc tốt nhất.
+
+        = best_viable_crop_ppd / TURNS_PER_DAY
+
+        Nếu không có crop nào viable (cuối game), trả về 0.
+        """
+        best_crop_ppd = 0.0
+        for crop in CROPS:
+            roi = CROP_ROI_TABLE[crop]
+            if not roi.viable_at_day(state.day, state.days_left):
+                continue
+            current_price = state.market.prices.get(crop, roi.base_price)
+            ppd = roi.profit_per_day_at_price(current_price)
+            if ppd > best_crop_ppd:
+                best_crop_ppd = ppd
+        return best_crop_ppd / TURNS_PER_DAY
+
+    # ─── Composite Score Calculation ─────────────────────────────────────────
+
+    def _adjusted_ppd(
+        self,
+        raw_ppd: float,
+        days_to_first_yield: int,
+        days_remaining: int,
+        payback_weight: float,
+    ) -> float:
+        """
+        Chiết khấu PPD theo payback horizon:
+          adjusted = raw_ppd / (1 + payback_weight × (days_to_first_yield / days_remaining))
+        """
+        if days_remaining <= 0:
+            return 0.0
+        discount = 1.0 + payback_weight * (days_to_first_yield / days_remaining)
+        return raw_ppd / discount
+
+    def composite_score_for_investment(
+        self,
+        opt: InvestmentOption,
+        state: GameState,
+        payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+    ) -> Tuple[float, float, float]:
+        """
+        Tính composite score cho một InvestmentOption.
+
+        Returns:
+            (adjusted_ppd, turn_cost_per_day, composite_score)
+        """
+        days_remaining = max(1, state.days_left)
+        shadow_price = self._shadow_price_per_turn(state)
+
+        # Bước 1: Payback Horizon Discount
+        adj_ppd = self._adjusted_ppd(
+            opt.profit_per_day, opt.days_needed, days_remaining, payback_weight
+        )
+
+        # Bước 2: Turn-Opportunity-Cost
+        if opt.asset_type == "LIVESTOCK":
+            turns_needed = TURNS_PER_DAY_PER_ANIMAL.get(opt.name, 3.0)
+        else:
+            turns_needed = TURNS_PER_DAY_PER_CROP.get(opt.name, 1.0)
+        turn_cost = turns_needed * shadow_price
+
+        score = adj_ppd - turn_cost
+        return adj_ppd, turn_cost, score
+
+    # ─── Evaluate Individual Assets ──────────────────────────────────────────
+
+    def evaluate_crop(
+        self,
+        crop: str,
+        state: GameState,
+        payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+    ) -> InvestmentOption:
         """Đánh giá 1 loại crop dựa trên giá thị trường hiện tại."""
         roi = CROP_ROI_TABLE[crop]
         current_price = state.market.prices.get(crop, roi.base_price)
@@ -73,7 +185,7 @@ class EconomicModel:
         ppd = profit / max(1, days_occupy)
         viable = roi.viable_at_day(state.day, days_left)
 
-        return InvestmentOption(
+        opt = InvestmentOption(
             asset_type="CROP",
             name=crop,
             cost=float(roi.seed_cost),
@@ -84,8 +196,18 @@ class EconomicModel:
             profit_per_day=ppd,
             viable=viable,
         )
+        adj_ppd, turn_cost, score = self.composite_score_for_investment(opt, state, payback_weight)
+        opt.adjusted_ppd = adj_ppd
+        opt.turn_cost_per_day = turn_cost
+        opt.composite_score = score
+        return opt
 
-    def evaluate_animal(self, animal: str, state: GameState) -> InvestmentOption:
+    def evaluate_animal(
+        self,
+        animal: str,
+        state: GameState,
+        payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+    ) -> InvestmentOption:
         """Đánh giá 1 loại animal dựa trên giá sản phẩm và giá Wheat hiện tại."""
         roi = ANIMAL_ROI_TABLE[animal]
         product = roi.product
@@ -98,13 +220,12 @@ class EconomicModel:
         harvests = (days_after_first // roi.interval) + 1 if days_left >= roi.first_yield_day + 1 else 0
 
         revenue = harvests * product_price
-        # Chi phí nuôi: 1 wheat/ngày cho đến hết game
         wheat_cost = days_left * wheat_price
         profit = revenue - roi.cost - wheat_cost
         ppd = profit / max(1, days_left)
         viable = days_left >= roi.first_yield_day + 2 and harvests > 0
 
-        return InvestmentOption(
+        opt = InvestmentOption(
             asset_type="LIVESTOCK",
             name=animal,
             cost=float(roi.cost),
@@ -115,27 +236,60 @@ class EconomicModel:
             profit_per_day=ppd,
             viable=viable,
         )
+        adj_ppd, turn_cost, score = self.composite_score_for_investment(opt, state, payback_weight)
+        opt.adjusted_ppd = adj_ppd
+        opt.turn_cost_per_day = turn_cost
+        opt.composite_score = score
+        return opt
+
+    # ─── Ranked Investments ───────────────────────────────────────────────────
 
     def ranked_investments(
-        self, state: GameState, viable_only: bool = True
+        self,
+        state: GameState,
+        viable_only: bool = True,
+        payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
     ) -> List[InvestmentOption]:
         """
-        Xếp hạng tất cả các cơ hội đầu tư (Crops + Livestock) theo profit_per_day.
+        Xếp hạng tất cả các cơ hội đầu tư (Crops + Livestock) theo composite_score.
         """
         options: List[InvestmentOption] = []
 
         for crop in CROPS:
-            opt = self.evaluate_crop(crop, state)
+            opt = self.evaluate_crop(crop, state, payback_weight)
             if not viable_only or opt.viable:
                 options.append(opt)
 
         for animal in ANIMALS:
-            opt = self.evaluate_animal(animal, state)
+            opt = self.evaluate_animal(animal, state, payback_weight)
             if not viable_only or opt.viable:
                 options.append(opt)
 
-        options.sort(key=lambda x: -x.profit_per_day)
+        options.sort(key=lambda x: -x.composite_score)
         return options
+
+    def ranked_animals_composite(
+        self,
+        state: GameState,
+        available_only: bool = True,
+        payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+    ) -> List[Tuple[str, float]]:
+        """
+        Xếp hạng animals theo composite_score.
+
+        Returns:
+            List[(animal_name, composite_score)] sắp xếp giảm dần.
+        """
+        results = []
+        for animal in ANIMALS:
+            opt = self.evaluate_animal(animal, state, payback_weight)
+            if available_only and not opt.viable:
+                continue
+            results.append((animal, opt.composite_score))
+        results.sort(key=lambda x: -x[1])
+        return results
+
+    # ─── Opportunity Cost Analysis ────────────────────────────────────────────
 
     def opportunity_cost_analysis(self, state: GameState) -> Dict[str, float]:
         """
@@ -147,13 +301,13 @@ class EconomicModel:
         days_left = state.days_left
         money = state.money
 
-        # 1. Best crop value
+        # 1. Best crop value (composite score)
         crop_options = [self.evaluate_crop(c, state) for c in CROPS if self.evaluate_crop(c, state).viable]
-        best_crop_val = max((c.profit_per_day * days_left for c in crop_options), default=0.0)
+        best_crop_val = max((c.composite_score * days_left for c in crop_options), default=0.0)
 
-        # 2. Best livestock value
+        # 2. Best livestock value (composite score)
         animal_options = [self.evaluate_animal(a, state) for a in ANIMALS if self.evaluate_animal(a, state).viable]
-        best_animal_val = max((a.profit_per_day * days_left for a in animal_options), default=0.0)
+        best_animal_val = max((a.composite_score * days_left for a in animal_options), default=0.0)
 
         # 3. Save for land value
         n_extra = len(state.my_farm.unlocked_quadrants) - 1
@@ -161,9 +315,8 @@ class EconomicModel:
         if n_extra < len(LAND_PRICES) and days_left > 12:
             land_cost = LAND_PRICES[n_extra]
             if money >= land_cost:
-                # 25 ô × trung bình profit_per_day × ngày còn lại
-                avg_ppd = sum(c.profit_per_day for c in crop_options) / max(1, len(crop_options))
-                save_for_land_val = 25 * avg_ppd * max(0, days_left - 3)
+                avg_score = sum(c.composite_score for c in crop_options) / max(1, len(crop_options))
+                save_for_land_val = 25 * avg_score * max(0, days_left - 3)
 
         return {
             "best_crop_value": best_crop_val,

@@ -324,26 +324,76 @@ class LivestockManager:
         self,
         state: GameState,
         available_only: bool = True,
+        use_composite: bool = True,
     ) -> List[Tuple[str, float]]:
         """
-        Xếp hạng động vật theo profit_per_day với giá thị trường thực tế.
+        Xếp hạng động vật theo composite_score (hoặc profit_per_day nếu use_composite=False).
+
+        Composite score = adjusted_ppd - turn_cost_per_day
+        Tránh circular import bằng cách tính inline thay vì import EconomicModel.
 
         Args:
             state:          GameState hiện tại.
             available_only: Chỉ trả về animal đủ thời gian thu hoạch.
+            use_composite:  Nếu True dùng composite score (Giai đoạn 4), nếu False dùng PPD thuần.
 
         Returns:
-            List[(animal_name, profit_per_day)] sắp xếp giảm dần.
+            List[(animal_name, score)] sắp xếp giảm dần.
         """
+        # Hằng số từ economic_model (copy để tránh circular import)
+        TURNS_PER_DAY = 24
+        TURNS_PER_DAY_PER_ANIMAL = {"GOOSE": 2.5, "COW": 3.5, "SHEEP": 3.0}
+        PAYBACK_WEIGHT = 1.0
+
         results = []
         for animal, roi in ANIMAL_ROI_TABLE.items():
             if available_only:
                 if not roi.viable_at_day(state.day, state.days_left):
                     continue
+
             product = roi.product
             current_price = state.market.prices.get(product, roi.base_price)
-            ppd = roi.profit_per_day_at_price(current_price)
-            results.append((animal, ppd))
+            wheat_price = state.market.prices.get("WHEAT", 25)
+            days_left = state.days_left
+
+            # Tính PPD thuần
+            days_after_first = max(0, days_left - roi.first_yield_day)
+            harvests = (days_after_first // roi.interval) + 1 if days_left >= roi.first_yield_day + 1 else 0
+            revenue = harvests * current_price
+            wheat_cost = days_left * wheat_price
+            profit = revenue - roi.cost - wheat_cost
+            ppd = profit / max(1, days_left)
+
+            if not use_composite:
+                results.append((animal, ppd))
+                continue
+
+            # Tính Composite Score
+            # 1. Shadow price per turn = best viable crop PPD / 24 turns
+            from agent.crop_manager import CROP_ROI_TABLE as _CROP_ROI  # noqa: local import OK, no circular
+            from agent.state import CROPS as _CROPS
+            best_crop_ppd = 0.0
+            for crop_name, crop_roi in _CROP_ROI.items():
+                if not crop_roi.viable_at_day(state.day, days_left):
+                    continue
+                cp = state.market.prices.get(crop_name, crop_roi.base_price)
+                crop_ppd = crop_roi.profit_per_day_at_price(cp)
+                if crop_ppd > best_crop_ppd:
+                    best_crop_ppd = crop_ppd
+            shadow_price = best_crop_ppd / TURNS_PER_DAY
+
+            # 2. Adjusted PPD (payback horizon discount)
+            days_remaining = max(1, days_left)
+            discount = 1.0 + PAYBACK_WEIGHT * (roi.first_yield_day / days_remaining)
+            adj_ppd = ppd / discount
+
+            # 3. Turn-Opportunity-Cost
+            turns_needed = TURNS_PER_DAY_PER_ANIMAL.get(animal, 3.0)
+            turn_cost = turns_needed * shadow_price
+
+            score = adj_ppd - turn_cost
+            results.append((animal, score))
+
         results.sort(key=lambda x: -x[1])
         return results
 

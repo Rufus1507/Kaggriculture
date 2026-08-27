@@ -218,50 +218,73 @@ class Planner:
 
     def _roi_buy_animal_orders(self, state: GameState, strategy: Dict) -> List[List]:
         """
-        Mua animal theo ROI v2:
+        Mua animal theo ROI v2 với Composite Score (Giai đoạn 4):
         - Chỉ mua khi có chuồng trống hoặc đang có kế hoạch xây 1 chuồng
-        - Tối đa mua từng con một để đảm bảo quản lý và xây dựng kịp thời
-        - Không mua dồn nhiều con vào shed khi chưa có chuồng
+        - Tối đa 2 con animal toàn farm để tránh quá tải lượt farmer
+        - Kiểm tra cả shed và farmer inventory để tránh mua trùng lặp
+        - Dùng composite_score (payback + turn-opportunity-cost) để chọn animal tốt nhất
         """
+        from agent.economic_model import COMPOSITE_SCORE_MIN_THRESHOLD
         if state.days_left < 10:
             return []
 
-        orders = []
-        
-        # Đếm số chuồng trống hiện có
-        empty_coops = sum(1 for _, t in state.my_farm.animal_positions() if not t.animal and t.kind == "COOP")
-        empty_pastures = sum(1 for _, t in state.my_farm.animal_positions() if not t.animal and t.kind == "PASTURE")
-        
+        # Đếm tổng số animal hiện có trên toàn farm (trong chuồng + trong shed + trên tay farmer)
+        total_in_structures = sum(1 for _, t in state.my_farm.animal_positions() if t.animal)
         goose_in_shed = state.private.shed.get("GOOSE", 0)
         cow_in_shed = state.private.shed.get("COW", 0)
         sheep_in_shed = state.private.shed.get("SHEEP", 0)
+        inv = state.private.farmer_inventory()
+        goose_in_inv = inv.get("GOOSE", 0)
+        cow_in_inv = inv.get("COW", 0)
+        sheep_in_inv = inv.get("SHEEP", 0)
 
-        # 1. Nếu có chuồng gà trống chưa có con giống -> mua GOOSE
-        if empty_coops > goose_in_shed:
-            roi = ANIMAL_ROI_TABLE["GOOSE"]
-            if state.money - roi.cost > 300:
-                orders.append(["BUY_ANIMAL", "GOOSE", 1])
-                return orders
+        total_all_animals = (
+            total_in_structures
+            + goose_in_shed + cow_in_shed + sheep_in_shed
+            + goose_in_inv + cow_in_inv + sheep_in_inv
+        )
+        if total_all_animals >= 2:
+            return []
 
-        # 2. Nếu có chuồng trâu trống -> mua COW hoặc SHEEP
-        if empty_pastures > (cow_in_shed + sheep_in_shed):
-            ranked = self.livestock_manager.ranked_animals_by_roi(state, available_only=True)
-            for animal, ppd in ranked:
-                if ANIMALS[animal]["structure"] == "PASTURE" and ppd > 0:
+        orders = []
+
+        # Đếm số chuồng trống hiện có
+        empty_coops = sum(1 for _, t in state.my_farm.animal_positions() if not t.animal and t.kind == "COOP")
+        empty_pastures = sum(1 for _, t in state.my_farm.animal_positions() if not t.animal and t.kind == "PASTURE")
+
+        # Lấy ranking composite score cho tất cả animals viable
+        ranked = self.livestock_manager.ranked_animals_by_roi(state, available_only=True, use_composite=True)
+
+        # 1. Nếu có COOP trống -> mua animal tốt nhất có structure COOP (thường là GOOSE)
+        if empty_coops > (goose_in_shed + goose_in_inv):
+            for animal, score in ranked:
+                if ANIMALS[animal]["structure"] == "COOP":
                     roi = ANIMAL_ROI_TABLE[animal]
                     if state.money - roi.cost > 300:
                         orders.append(["BUY_ANIMAL", animal, 1])
                         return orders
 
-        # 3. Nếu chưa có chuồng nào nhưng đầu game còn nhiều đất và đủ tiền (> $1200) -> mua 1 GOOSE để xây chuồng
-        total_animals = sum(1 for _, t in state.my_farm.animal_positions() if t.animal)
-        if total_animals < 2 and (goose_in_shed + cow_in_shed + sheep_in_shed) == 0:
+        # 2. Nếu có PASTURE trống -> mua animal tốt nhất có structure PASTURE
+        if empty_pastures > (cow_in_shed + sheep_in_shed + cow_in_inv + sheep_in_inv):
+            for animal, score in ranked:
+                if ANIMALS[animal]["structure"] == "PASTURE":
+                    roi = ANIMAL_ROI_TABLE[animal]
+                    if state.money - roi.cost > 300:
+                        orders.append(["BUY_ANIMAL", animal, 1])
+                        return orders
+
+        # 3. Bootstrap: chưa có chuồng nào, đủ điều kiện -> mua animal composite tốt nhất
+        if total_in_structures < 2 and (goose_in_shed + cow_in_shed + sheep_in_shed + goose_in_inv + cow_in_inv + sheep_in_inv) == 0:
             empty_land = len(state.my_farm.empty_unlocked_positions())
             if empty_land >= 10 and state.money > 1200 and state.days_left >= 15:
-                roi = ANIMAL_ROI_TABLE["GOOSE"]
-                orders.append(["BUY_ANIMAL", "GOOSE", 1])
+                if ranked:
+                    best_animal, best_score = ranked[0]
+                    roi = ANIMAL_ROI_TABLE[best_animal]
+                    if state.money - roi.cost > 300:
+                        orders.append(["BUY_ANIMAL", best_animal, 1])
 
         return orders
+
 
     def _should_buy_land(self, state: GameState, strategy: Dict) -> bool:
         """Quyết định mua đất hay không."""
@@ -346,8 +369,19 @@ class Planner:
             if step and step != "PASS":
                 return [step]
 
+        # ── I1. BUILD chuồng nếu có animal trong shed nhưng chưa có chuồng ──
+        build_action = self._try_build_and_place(state, pos, tile)
+        if build_action:
+            return build_action
+
+        # ── I. PLACE animal vào chuồng trống ──────────────────────────────
+        place_action = self._try_place_animal(state, pos, tile)
+        if place_action:
+            return place_action
+
         # ── E. DROP inventory vào shed ────────────────────────────────────
-        if sum(farmer_inv.values()) > 0:
+        holding_placeable = self._is_holding_placeable_animal(state, farmer_inv)
+        if sum(farmer_inv.values()) > 0 and not holding_placeable:
             if pos in SHED_TILES_SET:
                 return ["DROP"]
             shed_target = self._nearest(pos, list(SHED_TILES_SET))
@@ -389,16 +423,6 @@ class Planner:
                 if step and step != "PASS":
                     return [step]
 
-        # ── I. PLACE animal vào chuồng trống ──────────────────────────────
-        place_action = self._try_place_animal(state, pos, tile)
-        if place_action:
-            return place_action
-
-        # ── I1. BUILD chuồng nếu có animal trong shed nhưng chưa có chuồng ──
-        build_action = self._try_build_and_place(state, pos, tile)
-        if build_action:
-            return build_action
-
         # ── J. DIG cỏ gần nhất ───────────────────────────────────────────
         weed_positions = state.my_farm.weed_positions()
         if weed_positions:
@@ -416,6 +440,19 @@ class Planner:
                 return [step]
 
         return ["PASS"]
+
+    def _is_holding_placeable_animal(self, state: GameState, farmer_inv: Dict) -> bool:
+        """True nếu farmer đang cầm 1 animal mà hiện có chuồng trống khớp để đặt."""
+        for animal, ad in ANIMALS.items():
+            if farmer_inv.get(animal, 0) <= 0:
+                continue
+            has_empty = any(
+                not t.animal and t.kind == ad["structure"]
+                for _, t in state.my_farm.animal_positions()
+            )
+            if has_empty:
+                return True
+        return False
 
     def _try_build_and_place(self, state: GameState, pos: Tuple[int, int], tile: Any) -> Optional[List]:
         """

@@ -1,53 +1,29 @@
-# Prompt cho Antigravity — Retrofit Chăn Nuôi (Livestock) vào Giai đoạn 1–5 đã có
+# Prompt cho Antigravity — Thiết lập chuẩn Benchmark & Kiểm định lại quyết định Goose-only vs Composite v2
 
-## Bối cảnh
-Phát hiện: toàn bộ pipeline đã xây (Giai đoạn 1-5) **bỏ sót hoàn toàn phần chăn nuôi** (Goose/Egg, Cow/Milk, Sheep/Wool), dù hạ tầng đã âm thầm chừa chỗ sẵn (`AnimalTile` trong `state.py`, action `BUILD_COOP/BUILD_PASTURE/CARE/FEED/COLLECT_FERTILIZER` trong action space RL). Đây có thể chính là một phần lý do PPO baseline vừa rồi cho kết quả phẳng — các action chăn nuôi này chưa từng được logic nào (v1, v2, hay market_policy) sử dụng.
+## Ghi nhận phát hiện quan trọng
+Bạn đã phát hiện đúng: môi trường Kaggriculture không deterministic giữa các lần `make()` mới (giá thị trường/weed seed ngẫu nhiên), và nhiều benchmark trước đây trong dự án có thể đã vô tình tái sử dụng cùng 1 env object, khiến "N episodes" trông giống hệt nhau nhưng thực chất chỉ là 1 điều kiện thị trường lặp lại. Với độ lệch chuẩn thực tế ~$3,000, nhiều so sánh trước đây có chênh lệch nhỏ hơn hoặc xấp xỉ mức nhiễu này (đặc biệt là Goose-only vs Composite v2: $8,841 vs $12,276) — **chưa chắc là khác biệt thật, cần kiểm định lại đúng cách.**
 
-**Không restart từ Giai đoạn 1.** Hạ tầng chung (wrapper, BFS pathfinding, ELO self-play, checkpoint schema, PPO pipeline) không phụ thuộc crop hay livestock — giữ nguyên. Chỉ bổ sung phần logic chăn nuôi vào đúng những chỗ còn thiếu trong code hiện có.
+## Bước 1 — Thiết lập chuẩn Paired-Seed Benchmark (áp dụng cho mọi so sánh từ giờ trở đi)
 
-**Quy tắc quan trọng:** Mọi số liệu về chăn nuôi (giá con giống, sản lượng sữa/trứng/lông, lượng Wheat cần cho ăn mỗi ngày...) phải lấy trực tiếp từ `reference/kaggle-environments/` đã clone (source code thật), **không dùng số liệu từ tài liệu tôi vừa gửi** vì tài liệu đó tổng hợp từ ChatGPT, có thể sai hoặc lỗi thời — bài học từ lần trước với bảng giá cây trồng.
+Thay vì lấy trung bình độc lập từng phương án trên N episode ngẫu nhiên riêng biệt (tốn nhiều episode mới đạt độ tin cậy vì nhiễu thị trường lớn), dùng thiết kế **so sánh cặp cùng seed (paired comparison)**:
 
----
+1. Chọn trước một tập hợp K seed cố định (ví dụ K=30-50 seed số nguyên bất kỳ).
+2. Với MỖI seed, tạo env mới bằng đúng seed đó, chạy TỪNG phương án cần so sánh (ví dụ Goose-only và Composite v2) trên cùng seed này — đảm bảo cả 2 phương án đối mặt với cùng điều kiện thị trường/weed khởi tạo y hệt nhau.
+3. Tính hiệu số `diff_i = score_variant1(seed_i) - score_variant2(seed_i)` cho từng seed, rồi lấy trung bình và độ lệch chuẩn của các hiệu số này (paired t-test đơn giản) — cách này loại bỏ hoàn toàn nhiễu thị trường ra khỏi phép so sánh, mạnh hơn nhiều so với so sánh trung bình độc lập.
+4. Báo cáo: `mean_diff`, `std_diff`, và ước lượng ý nghĩa thống kê đơn giản (ví dụ: `mean_diff` có lớn hơn `2 * std_diff/sqrt(K)` hay không — nếu có, khác biệt đủ tin cậy để kết luận).
 
-## Retrofit vào Giai đoạn 1 (Hiểu game) — bổ sung
+**Viết hàm benchmark chuẩn này thành 1 module dùng chung** (`analysis/paired_benchmark.py`) để mọi so sánh biến thể agent từ giờ trở đi đều dùng lại, tránh lặp lại lỗi tái sử dụng env cũ.
 
-1. Đọc lại kỹ phần livestock trong source code đã clone: animal lifecycle (mua động vật, xây `coop`/`pasture`, cho ăn `Wheat` hằng ngày, chăm sóc `CARE`, thu sản phẩm), và cơ chế `fertilizer` nếu animal tạo ra fertilizer làm input cho crop.
-2. Cập nhật `logs/phase1_report.md`: thêm mục trả lời cụ thể — loại động vật nào tồn tại, chi phí mua, chu kỳ cho ăn/chăm sóc, sản phẩm và tần suất thu hoạch, điều kiện animal chết/bệnh nếu có (tương tự "watered 2 ngày liên tiếp → weed" ở crop).
+## Bước 2 — Kiểm định lại quyết định Goose-only vs Composite v2 bằng phương pháp mới
 
-## Retrofit vào Giai đoạn 2 (Rule-based Agent v1) — bổ sung quan trọng nhất
+1. Chạy paired benchmark (K=30 seed) giữa Variant A (goose-only) và Variant C-new (Composite v2 đầy đủ), cả vs `random` (starter không cần vì đã biết deterministic riêng, nhưng vẫn nên kiểm tra cả 2 để chắc chắn).
+2. Nếu `mean_diff` vẫn nghiêng rõ rệt về Variant A và vượt ngưỡng ý nghĩa thống kê — xác nhận quyết định giữ Variant A làm production default là đúng, đóng lại vấn đề này.
+3. Nếu `mean_diff` không đủ ý nghĩa thống kê (nằm trong khoảng nhiễu) — nghĩa là 2 phương án **thực chất ngang nhau về hiệu năng trung bình**, và quyết định chọn Variant A trước đây dựa trên mẫu quá nhỏ. Trong trường hợp này, có thể cân nhắc dùng Composite v2 vì nó **tổng quát hoá tốt hơn về lý thuyết** (ít nhất sẽ có ý nghĩa hơn khi mở rộng sang các tình huống mới), nhưng nêu rõ đây là lựa chọn dựa trên lý thuyết chứ không phải bằng chứng thực nghiệm áp đảo — để tôi quyết định cuối cùng.
 
-1. Tạo `agent/livestock_manager.py` (module mới, tương tự `crop_manager.py`): theo dõi từng animal tile — đã cho ăn hôm nay chưa (`fed_today`), đã chăm sóc chưa (`cared_today`), sản phẩm đã sẵn sàng thu chưa.
-2. Cập nhật `agent/task_queue.py`: thêm các task chăn nuôi vào priority queue, đặt thứ tự ưu tiên hợp lý cùng với crop tasks (ví dụ: FEED/CARE animal có thể cần ưu tiên ngang WATER vì cũng là "duy trì sự sống" hằng ngày — nhưng xác nhận độ ưu tiên thật dựa trên luật game, không đoán).
-3. Cập nhật `agent/planner_v1.py` (PlannerV1): thêm bước feed/care/collect vào chu trình quyết định mỗi turn, tương tự cách nó xử lý water/harvest cho crop hiện tại — **giữ nguyên triết lý "rule-based đơn giản, luôn bận rộn"** đã chứng minh hiệu quả ở v1 (baseline ELO 1435).
-4. Chạy lại `tests/test_agent_smoke.py` — xác nhận agent vẫn không crash khi có thêm logic chăn nuôi, animal không bị "quên cho ăn" dẫn đến chết/mất (nếu game có cơ chế đó).
-5. Benchmark nhanh: PlannerV1 (đã có livestock) vs `random` và vs `starter`, 30-50 episodes, so sánh với baseline cũ (không có livestock) — kỳ vọng agent kiếm được nhiều tiền hơn nếu chăn nuôi thực sự có lợi.
-
-## Retrofit vào Giai đoạn 3 (Economic Optimization v2)
-
-1. Mở rộng `agent/crop_manager.py` (hoặc tách thêm file `agent/economic_model.py` nếu hợp lý hơn): tính `profit_per_day` cho **cả crop và livestock** trên cùng một thang đo, để so sánh trực tiếp — ví dụ Cow (chi phí Wheat/ngày, doanh thu Milk) vs Tomato, theo đúng công thức `expected_revenue - input_cost) / time`.
-2. Thêm logic chọn lựa: với vốn/đất/lao động hiện có, agent nên đầu tư crop, livestock, hay giữ tiền — tái dùng khung `opportunity_cost_analysis()` đã có, mở rộng cho cả 2 loại tài sản.
-3. **Lưu ý quan trọng từ bài học trước**: v2 hiện tại đang có vấn đề PASS quá nhiều vì bộ lọc ROI quá chặt. Khi thêm livestock vào bộ lọc này, cẩn thận không làm agent càng dễ "không có gì đủ tốt để làm" — nếu không chắc, ưu tiên logic đơn giản/rộng rãi hơn là quá tối ưu.
-4. Chạy lại benchmark v1 vs v2 (100 episodes, như đã làm trước) — bây giờ cả hai đều có livestock — xem so sánh có đổi khác không so với kết quả cũ (v1 thắng v2).
-
-## Retrofit vào Giai đoạn 4 (RL Infrastructure) — xác minh, không xây lại
-
-1. Actions `BUILD_COOP/BUILD_PASTURE/CARE/FEED/COLLECT_FERTILIZER` đã có sẵn trong action space (ID 15-19) — kiểm tra lại điều kiện `action_mask` cho các action này trong `rl/action_mask.py` có đúng thực tế game không (đọc lại từ source, đừng tin lại điều kiện cũ nếu chưa từng test kỹ).
-2. Kiểm tra `rl/obs_encoder.py`: 100 tiles × 5 dims hiện tại có đủ để encode đầy đủ trạng thái animal tile không (loại động vật, đã cho ăn/chăm sóc chưa, sản phẩm sẵn sàng chưa)? Nếu encoding hiện tại chỉ đủ cho crop mà thiếu field cho animal, đây có thể là lý do PPO không bao giờ học dùng các action chăn nuôi — sửa lại encoding nếu cần, ghi rõ thay đổi.
-3. Chạy lại smoke test `test_env_wrapper.py` sau khi sửa.
-
-## Retrofit vào Giai đoạn 5 (PPO baseline)
-
-1. Việc này phụ thuộc kết quả điều tra `market_policy=None` (đã yêu cầu ở prompt trước) — nếu heuristic market_policy tạm thời đã được plug, đảm bảo nó cũng bao gồm việc mua động vật/xây coop-pasture, không chỉ mua seed.
-2. Sau khi cả obs encoding và market_policy đã hỗ trợ livestock, chạy lại baseline PPO 14,400 timesteps, so sánh action distribution — kỳ vọng FEED/CARE/COLLECT không còn ở mức 0%.
-3. **Thêm một xác minh nhỏ khi eval:** lần chạy PPO trước cho kết quả `min=max` tuyệt đối trên 20 episode test (ví dụ $2,650 mọi episode) — kiểm tra rõ script eval có dùng seed khác nhau cho mỗi episode không, và policy có đang chạy ở chế độ `deterministic=True` hay không. Nếu seed cố định/policy deterministic khiến 20 "episode" thực chất là lặp lại 1 lần chạy, sửa script eval để dùng seed ngẫu nhiên mỗi episode, đảm bảo con số min/max/avg phản ánh đúng biến thiên thật.
-
----
+## Lưu ý phạm vi
+**Không cần chạy lại toàn bộ các benchmark trước đó trong dự án** — chỉ áp dụng phương pháp mới cho quyết định Goose-only vs Composite v2 đang treo. Các so sánh có chênh lệch rất lớn từng thực hiện trước đây (ví dụ v1 vs v2 trước/sau khi sửa bug deadlock: chênh lệch hàng nghìn đô, vượt xa mức nhiễu $3,000) không cần làm lại vì hiệu ứng đủ lớn để tin cậy dù phương pháp cũ chưa chuẩn.
 
 ## Kết quả cần nộp lại
-Báo cáo theo từng giai đoạn đã retrofit, đặc biệt:
-- Livestock mechanics thật (từ source code) khác gì so với tài liệu tôi gửi (nếu có khác biệt, nêu rõ).
-- Benchmark PlannerV1-with-livestock vs baseline cũ.
-- Benchmark v1 vs v2 sau khi cả hai có livestock — kết luận có đổi so với trước không.
-- Xác nhận obs encoding đã đủ cho animal state hay chưa, và đã sửa gì nếu thiếu.
-
-**Dừng lại sau khi hoàn thành retrofit Giai đoạn 1-4, báo cáo trước khi chạy lại PPO ở Giai đoạn 5** — vì việc chạy PPO còn phụ thuộc kết quả điều tra market_policy đang chờ riêng.
+- Module `analysis/paired_benchmark.py` để dùng cho các so sánh sau này.
+- Kết quả paired benchmark K=30 seed giữa Variant A và Composite v2, kèm kết luận rõ ràng có ý nghĩa thống kê hay không.
+- Quyết định cuối cùng (hoặc đề xuất) cho production default dựa trên bằng chứng đã kiểm định đúng cách.

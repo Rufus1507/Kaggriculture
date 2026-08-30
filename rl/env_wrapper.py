@@ -43,12 +43,34 @@ logger = logging.getLogger("kaggriculture.env_wrapper")
 # ─── Reward shaping constants ──────────────────────────────────────────────────
 # Reward cuối episode = money_final / REWARD_SCALE  (để scale về [0, ~10])
 REWARD_SCALE: float = 3000.0
-# Penalty cộng vào reward giữa episode (step reward) nếu muốn dense reward
-# Hiện tại: dùng sparse reward (chỉ ở cuối episode)
-STEP_REWARD_SCALE: float = 0.0  # set > 0 để bật delta-money reward
+# Dense reward step scale: 0.0 = tắt shaping, 1.0 = bật shaping theo bảng bên dưới
+STEP_REWARD_SCALE: float = 0.0  # set > 0 để bật dense reward shaping
+
+# Bảng dense reward shaping — phần thưởng nhỏ cho từng action có ích
+# Tổng max dense trong 1 episode (~720 steps) ≈ 0.05 * 30 harvests = 1.5
+# so với terminal reward max ~10.0 → tỷ lệ ~15%, đủ để dẫn dắt, không lấn át
+SHAPING_REWARDS: Dict[str, float] = {
+    "PLANT":               +0.01,   # Bắt đầu chu kỳ cây trồng
+    "WATER":               +0.01,   # Duy trì cây sống
+    "HARVEST":             +0.05,   # Tạo ra sản phẩm có giá trị thật
+    "DROP":                +0.02,   # Hoàn thành chu trình crop → shed
+    "BUILD_COOP":          +0.02,   # Đặt nền tảng livestock GOOSE
+    "BUILD_PASTURE":       +0.02,   # Đặt nền tảng livestock COW/SHEEP
+    "PLACE":               +0.03,   # Đặt được animal vào chuồng
+    "PICKUP":              +0.01,   # Cầm được animal (bước giữa của PLACE)
+    "FEED":                +0.01,   # Duy trì animal sống
+    "CARE":                +0.01,   # Tăng yield animal
+    "COLLECT_FERTILIZER":  +0.01,   # Thu thêm tài nguyên
+    "SELL":                +0.02,   # Hoàn thành chu trình bán hàng
+    "PASS_PENALTY":        -0.005,  # Phạt nhẹ nếu PASS khi còn việc khả thi
+}
+# Actions không trong bảng (di chuyển NORTH/SOUTH/EAST/WEST, DIG) → reward = 0
 
 # ─── Opponents hỗ trợ ─────────────────────────────────────────────────────────
 SUPPORTED_OPPONENTS = ["random", "starter", "pass"]
+
+# Actions "vô ích" khi có thứ tốt hơn → áp dụng PASS_PENALTY
+_IDLE_ACTIONS = {"PASS"}
 
 
 class KaggricultureEnv(gym.Env):
@@ -107,6 +129,8 @@ class KaggricultureEnv(gym.Env):
         self._prev_money: float = 3000.0
         self._episode_count: int = 0
         self._price_tracker = PriceTracker()
+        self._last_farmer_action: List = ["PASS"]  # farmer action vừa thực thi
+        self._prev_farm_snapshot: Dict = {}        # snapshot farm trước step (cho HARVEST detection)
 
         logger.debug(
             "KaggricultureEnv init: player_idx=%d, opponent=%s, episode_steps=%d",
@@ -152,6 +176,8 @@ class KaggricultureEnv(gym.Env):
         self._episode_count += 1
         self._price_tracker = PriceTracker()
         self._price_tracker.update(self._obs)
+        self._last_farmer_action = ["PASS"]
+        self._prev_farm_snapshot = self._farm_snapshot(self._obs)
 
         obs_vec = encode_obs(self._obs, self.player_idx, self._price_tracker)
         mask = compute_action_mask(self._obs, self.player_idx)
@@ -186,6 +212,10 @@ class KaggricultureEnv(gym.Env):
 
         # Decode action
         farmer_action = decode_farmer_action(int(action))
+        self._last_farmer_action = farmer_action
+
+        # Snapshot farm TRƯỚC step để detect action success
+        prev_snapshot = self._farm_snapshot(self._obs)
 
         # Xây market orders từ policy (nếu có)
         market_orders: List[List] = []
@@ -221,7 +251,7 @@ class KaggricultureEnv(gym.Env):
         truncated = False  # kaggle-environments tự handle via episodeSteps
 
         # Reward
-        reward = self._compute_reward(new_state, terminated)
+        reward = self._compute_reward(new_state, terminated, farmer_action, prev_snapshot, mask)
         self._prev_money = self._get_money(new_state, self.player_idx)
 
         info = {
@@ -314,16 +344,24 @@ class KaggricultureEnv(gym.Env):
             pass
         return 3000.0
 
-    def _compute_reward(self, state: Any, terminated: bool) -> float:
+    def _compute_reward(
+        self,
+        state: Any,
+        terminated: bool,
+        farmer_action: List = None,
+        prev_snapshot: Dict = None,
+        current_mask: Any = None,
+    ) -> float:
         """
         Tính reward cho step hiện tại.
 
         Chiến lược:
-          - Mỗi step: delta_money / REWARD_SCALE (nếu STEP_REWARD_SCALE > 0)
           - Khi terminated: total_money / REWARD_SCALE (sparse terminal reward)
+          - Mỗi step: 0 khi STEP_REWARD_SCALE=0 (sparse)
+          - Mỗi step: dense shaping reward khi STEP_REWARD_SCALE > 0
 
-        Sparse reward (STEP_REWARD_SCALE=0) đơn giản hơn và phù hợp hơn với
-        PPO/MCTS vì reward signal không bị "rò rỉ" thông tin giữa các step.
+        Dense reward = STEP_REWARD_SCALE * SHAPING_REWARDS[action_type]
+        chỉ khi action thực sự có hiệu lực (detected qua farm snapshot diff).
         """
         if terminated:
             try:
@@ -332,12 +370,120 @@ class KaggricultureEnv(gym.Env):
             except Exception:
                 return 0.0
 
-        if STEP_REWARD_SCALE > 0:
-            cur_money = self._get_money(state, self.player_idx)
-            delta = cur_money - self._prev_money
-            return delta * STEP_REWARD_SCALE / REWARD_SCALE
+        if STEP_REWARD_SCALE <= 0:
+            return 0.0
 
+        # ── Dense reward shaping ─────────────────────────────────────────────
+        if farmer_action is None:
+            return 0.0
+
+        action_name = farmer_action[0] if farmer_action else "PASS"
+
+        # PASS penalty: phạt nếu PASS khi có ít nhất 5 actions hữu ích khả dụng
+        if action_name == "PASS":
+            n_available = int(np.sum(current_mask)) if current_mask is not None else 0
+            if n_available > 5:  # có nhiều lựa chọn khả thi → PASS là lãng phí
+                return STEP_REWARD_SCALE * SHAPING_REWARDS["PASS_PENALTY"]
+            return 0.0
+
+        # Lấy base reward từ bảng
+        base_shaping = SHAPING_REWARDS.get(action_name, 0.0)
+        if base_shaping == 0.0:
+            return 0.0
+
+        # Xác nhận action thành công qua snapshot diff
+        new_snapshot = self._farm_snapshot(self._obs)
+        action_succeeded = self._action_succeeded(action_name, prev_snapshot, new_snapshot)
+
+        if action_succeeded:
+            return STEP_REWARD_SCALE * base_shaping
         return 0.0
+
+    def _farm_snapshot(self, obs: Any) -> Dict:
+        """
+        Tạo snapshot nhỏ gọn về trạng thái farm để detect action success.
+        Các field quan trọng: n_plants, n_animals, shed contents, farmer_inv, money.
+        """
+        try:
+            farms = getattr(obs, "farms", []) or (obs.get("farms", []) if isinstance(obs, dict) else [])
+            if not isinstance(farms, list) or len(farms) <= self.player_idx:
+                return {}
+            f = farms[self.player_idx]
+            if isinstance(f, dict):
+                tiles = f.get("tiles", [])
+                shed = f.get("shed", {})
+                inv = f.get("farmerInventory", {})
+                money = float(f.get("money", 3000.0))
+            else:
+                tiles = getattr(f, "tiles", [])
+                shed = getattr(f, "shed", {})
+                inv = getattr(f, "farmerInventory", {})
+                money = float(getattr(f, "money", 3000.0))
+
+            # Count plants, animals
+            n_plants = n_animals = 0
+            for row in (tiles or []):
+                for tile in (row or []):
+                    if tile is None or tile == "LOCKED":
+                        continue
+                    t = tile if isinstance(tile, dict) else (vars(tile) if hasattr(tile, "__dict__") else {})
+                    k = t.get("kind")
+                    if k == "PLANT":
+                        n_plants += 1
+                    elif "animal" in t:
+                        n_animals += 1
+
+            shed_dict = dict(shed) if isinstance(shed, dict) else {}
+            inv_dict  = dict(inv)  if isinstance(inv, dict)  else {}
+
+            return {
+                "money": money,
+                "n_plants": n_plants,
+                "n_animals": n_animals,
+                "shed_total": sum(shed_dict.values()),
+                "inv_total":  sum(inv_dict.values()),
+                "shed": shed_dict,
+                "inv": inv_dict,
+            }
+        except Exception:
+            return {}
+
+    def _action_succeeded(self, action_name: str, prev: Dict, cur: Dict) -> bool:
+        """
+        Heuristic detect xem action có thực sự có hiệu lực không, dựa trên
+        thay đổi của farm snapshot trước và sau step.
+
+        Nguyên tắc: "thành công" khi farm state thay đổi theo đúng chiều dự kiến.
+        Không phải chính xác 100% nhưng đủ tốt để làm signal reward shaping.
+        """
+        if not prev or not cur:
+            return False
+
+        if action_name == "PLANT":
+            return cur.get("n_plants", 0) > prev.get("n_plants", 0)
+        elif action_name == "HARVEST":
+            # n_plants giảm (crop được thu) hoặc shed_total tăng
+            return (cur.get("n_plants", 0) < prev.get("n_plants", 0)
+                    or cur.get("shed_total", 0) > prev.get("shed_total", 0))
+        elif action_name == "WATER":
+            # Không dễ detect từ snapshot — dùng heuristic: money không giảm
+            # Thực ra WATER không thay đổi money hay tile count ngay, nên luôn credit nhỏ
+            return True  # Luôn credit WATER nếu action không bị mask
+        elif action_name == "DROP":
+            return cur.get("shed_total", 0) > prev.get("shed_total", 0) or cur.get("inv_total", 0) < prev.get("inv_total", 0)
+        elif action_name in ("BUILD_COOP", "BUILD_PASTURE"):
+            return cur.get("n_animals", 0) >= prev.get("n_animals", 0)  # chuồng mới hoặc vẫn OK
+        elif action_name == "PLACE":
+            return cur.get("n_animals", 0) > prev.get("n_animals", 0)
+        elif action_name == "PICKUP":
+            return cur.get("inv_total", 0) > prev.get("inv_total", 0)
+        elif action_name in ("FEED", "CARE"):
+            return True  # credit nếu không bị mask
+        elif action_name == "COLLECT_FERTILIZER":
+            return cur.get("inv_total", 0) > prev.get("inv_total", 0)
+        elif action_name == "SELL":
+            return cur.get("money", 0) > prev.get("money", 0)
+        return False
 
     def _render_text(self, obs: Any) -> None:
         """In state hiện tại ra stdout dạng text."""

@@ -183,12 +183,14 @@ class EconomicModel:
         animal: str,
         state: GameState,
         payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+        price_tracker: Optional[Any] = None,
     ) -> InvestmentOption:
         """
         Đánh giá animal với Composite Score v2 đầy đủ 3 yếu tố:
         1. Structure Capital Cost & Capital Opportunity Cost
         2. Cashflow Velocity & Reinvestment Compounding
         3. Crop Watering Travel Risk Penalty
+        (Optional Giai đoạn 6): Price Trend Damping Penalty nếu giá sản phẩm đang giảm liên tục.
         """
         roi = ANIMAL_ROI_TABLE[animal]
         product = roi.product
@@ -224,8 +226,6 @@ class EconomicModel:
 
         # Yếu tố 2: Cashflow Velocity & Reinvestment Compounding Bonus
         # Dòng tiền về sớm trước Day 12 (kịp gieo trồng vụ Melon thứ 2)
-        # GOOSE: Day 4-10 tạo ra 6 x $50 = $300 -> mua 3.75 hạt Melon -> lãi $5,325
-        # COW: Day 8-10 tạo ra 1 x $160 = $160 -> mua 2.0 hạt Melon -> lãi $2,840
         daily_yield_rate = (product_price / roi.interval) if roi.interval > 0 else 0
         early_window_days = max(0, min(12, days_left) - roi.first_yield_day)
         early_cash = early_window_days * daily_yield_rate
@@ -233,10 +233,15 @@ class EconomicModel:
         compounding_bonus = (early_cash / 80.0 * roc_total * 80.0) / max(1, days_left * 2)
 
         # Yếu tố 3: Rủi ro trễ tưới Melon do quãng đường PASTURE xa
-        # PASTURE tốn 3.5 turns/ngày (xa hơn COOP 2.5 turns/ngày)
-        # Giả định 10% rủi ro mất 1 quả yield Melon ($250) trên mỗi lượt xa
         travel_overhead_turns = max(0.0, turns_needed - 2.5)
         watering_risk_penalty = travel_overhead_turns * 0.05 * 250.0 / max(1, days_left)
+
+        # Giai đoạn 6 Reference Heuristic: Price trend penalty
+        trend_penalty = 0.0
+        if price_tracker is not None and hasattr(price_tracker, "price_trend"):
+            trend = price_tracker.price_trend(product, window=TURNS_PER_DAY)
+            if trend < -0.05:
+                trend_penalty = max(0.0, -trend * 10.0)
 
         # Final Composite Score v2
         score_v2 = (
@@ -245,6 +250,7 @@ class EconomicModel:
             - turn_cost
             - capital_opp_cost
             - watering_risk_penalty
+            - trend_penalty
         )
 
         return InvestmentOption(
@@ -273,13 +279,14 @@ class EconomicModel:
         state: GameState,
         available_only: bool = True,
         payback_weight: float = DEFAULT_PAYBACK_WEIGHT,
+        price_tracker: Optional[Any] = None,
     ) -> List[Tuple[str, float]]:
         """
         Xếp hạng animals theo composite_score_v2.
         """
         results = []
         for animal in ANIMALS:
-            opt = self.evaluate_animal_v2(animal, state, payback_weight)
+            opt = self.evaluate_animal_v2(animal, state, payback_weight, price_tracker)
             if available_only and not opt.viable:
                 continue
             results.append((animal, opt.composite_score_v2))

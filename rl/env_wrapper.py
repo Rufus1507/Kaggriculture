@@ -36,6 +36,7 @@ from rl.action_encoder import (
     N_FARMER_ACTIONS,
 )
 from rl.action_mask import action_mask as compute_action_mask
+from agent.price_tracker import PriceTracker
 
 logger = logging.getLogger("kaggriculture.env_wrapper")
 
@@ -105,6 +106,7 @@ class KaggricultureEnv(gym.Env):
         self._step_idx: int = 0
         self._prev_money: float = 3000.0
         self._episode_count: int = 0
+        self._price_tracker = PriceTracker()
 
         logger.debug(
             "KaggricultureEnv init: player_idx=%d, opponent=%s, episode_steps=%d",
@@ -148,8 +150,10 @@ class KaggricultureEnv(gym.Env):
         self._step_idx = 0
         self._prev_money = 3000.0
         self._episode_count += 1
+        self._price_tracker = PriceTracker()
+        self._price_tracker.update(self._obs)
 
-        obs_vec = encode_obs(self._obs, self.player_idx)
+        obs_vec = encode_obs(self._obs, self.player_idx, self._price_tracker)
         mask = compute_action_mask(self._obs, self.player_idx)
 
         info = {
@@ -208,7 +212,8 @@ class KaggricultureEnv(gym.Env):
 
         # Lấy obs mới
         self._obs = self._extract_obs(new_state)
-        obs_vec = encode_obs(self._obs, self.player_idx)
+        self._price_tracker.update(self._obs)
+        obs_vec = encode_obs(self._obs, self.player_idx, self._price_tracker)
         mask = compute_action_mask(self._obs, self.player_idx)
 
         # Check terminated

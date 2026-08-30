@@ -41,25 +41,46 @@ class PriceTracker:
         }
         self._last_step: int = -1
 
-    def update(self, state: GameState) -> None:
+    def update(self, state: Any) -> None:
         """
-        Cập nhật giá từ obs hiện tại.
+        Cập nhật giá từ GameState hoặc raw obs.
 
         Args:
-            state: GameState chứa market.prices.
+            state: GameState hoặc raw obs dict/object chứa market.prices.
         """
-        step = state.step
+        if hasattr(state, "step") and hasattr(state, "market"):
+            step = state.step
+            m = state.market
+            prices = m.prices if hasattr(m, "prices") else (m.get("prices", {}) if isinstance(m, dict) else {})
+        elif isinstance(state, dict):
+            step = state.get("step", 0)
+            m = state.get("market", {})
+            prices = m.get("prices", {}) if isinstance(m, dict) else getattr(m, "prices", {})
+        else:
+            step = getattr(state, "step", 0) or 0
+            m = getattr(state, "market", {}) or {}
+            prices = getattr(m, "prices", {}) if hasattr(m, "prices") else (m.get("prices", {}) if isinstance(m, dict) else {})
+
         if step == self._last_step:
             return  # Tránh cập nhật 2 lần cùng turn
         self._last_step = step
 
-        for item, price in state.market.prices.items():
-            if item in self.history:
-                self.history[item].append((step, int(price)))
+        if isinstance(prices, dict):
+            for item, price in prices.items():
+                if item in self.history and price is not None:
+                    self.history[item].append((step, int(price)))
 
-    def current_price(self, item: str, state: GameState) -> int:
-        """Giá hiện tại (từ obs, không từ history)."""
-        return state.market.prices.get(item, 0)
+    def current_price(self, item: str, state: Any) -> int:
+        """Giá hiện tại (từ obs/state, không từ history)."""
+        if hasattr(state, "market"):
+            m = state.market
+            prices = m.prices if hasattr(m, "prices") else (m.get("prices", {}) if isinstance(m, dict) else {})
+        elif isinstance(state, dict):
+            m = state.get("market", {})
+            prices = m.get("prices", {}) if isinstance(m, dict) else getattr(m, "prices", {})
+        else:
+            prices = {}
+        return int(prices.get(item, 0)) if isinstance(prices, dict) else 0
 
     def price_trend(
         self,

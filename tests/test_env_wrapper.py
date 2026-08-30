@@ -100,7 +100,9 @@ def run_wrapper_episode_v1(opponent: str = "random") -> Dict:
 
     obs_vec, info = env.reset()
 
-    obs_shapes_ok = (obs_vec.shape == (540,) and obs_vec.dtype == np.float32)
+    from rl.obs_encoder import OBS_SIZE
+
+    obs_shapes_ok = (obs_vec.shape == (OBS_SIZE,) and obs_vec.dtype == np.float32)
     obs_range_ok = (obs_vec.min() >= 0.0 and obs_vec.max() <= 1.0)
     mask_ok_list = []
     total_reward = 0.0
@@ -124,7 +126,7 @@ def run_wrapper_episode_v1(opponent: str = "random") -> Dict:
         steps += 1
 
         # Kiểm tra obs từng step
-        if not (obs_vec.shape == (540,) and obs_vec.min() >= 0.0 and obs_vec.max() <= 1.0):
+        if not (obs_vec.shape == (OBS_SIZE,) and obs_vec.min() >= 0.0 and obs_vec.max() <= 1.0):
             obs_shapes_ok = False
 
     env.close()

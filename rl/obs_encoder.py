@@ -19,16 +19,17 @@ Animals (từ source dòng 19-23):
 Products (từ source dòng 25):
   WHEAT, CARROT, TOMATO, STRAWBERRY, MELON, EGG, MILK, WOOL, FERTILIZER
 
-Observation vector layout (tổng 558 chiều):
-  [0]          step (normalize 0-719 → 0-1)                   1 dim
-  [1]          day (normalize 0-29 → 0-1)                      1 dim
-  [2-3]        farmer_x, farmer_y (normalize 0-9 → 0-1)       2 dims
-  [4]          money (normalize 0-20000 → 0-1, cap=20000)      1 dim
-  [5-9]        seeds count × 5 crops (normalize 0-20)          5 dims
-  [10-18]      shed inventory × 9 products (normalize 0-100)   9 dims
-  [19-23]      market prices × 5 crops (normalize 1-800)       5 dims
-  [24-27]      market prices EGG,MILK,WOOL,FERTILIZER          4 dims
-  [28-527]     farm tiles (10×10=100 tiles × 5 dims each)    500 dims
+Observation vector layout (tổng 558 chiều — Giai đoạn 6):
+  [0]          step (normalize 0-719 → 0-1)                     1 dim
+  [1]          day (normalize 0-29 → 0-1)                        1 dim
+  [2-3]        farmer_x, farmer_y (normalize 0-9 → 0-1)         2 dims
+  [4]          money (normalize 0-20000 → 0-1, cap=20000)        1 dim
+  [5-9]        seeds count × 5 crops (normalize 0-20)            5 dims
+  [10-18]      shed inventory × 9 products (normalize 0-100)     9 dims
+  [19-27]      market prices × 9 products (normalize 1-800)      9 dims
+  [28-36]      market price trends × 9 products (0.5=flat)       9 dims
+  [37-45]      market price volatilities × 9 products            9 dims
+  [46-545]     farm tiles (10×10=100 tiles × 5 dims each)      500 dims
     Per tile (5 dims):
       [0]  tile_type_id / 7.0  (0=empty, 1=locked, 2=weed, 3=coop, 4=pasture,
                                 5=plant_nongrow, 6=plant_growing, 7=animal)
@@ -37,14 +38,17 @@ Observation vector layout (tổng 558 chiều):
       [2]  age_days / 30.0     (trồng ngày nào → tuổi = day - planted_day)
       [3]  yield_units / 6.0   (max_yield = 6)
       [4]  watered_today (0 or 1)
-  [528-557]  opponent farm summary (30 dims):
-      [528]      opp_money / 20000
-      [529]      opp_num_plants / 100
-      [530]      opp_num_weeds / 100
-      [531-539]  opp_shed × 9 products / 100
-      [540-547]  opp_prices (same 9 products)   ← shared market so same as ours
-      TOTAL from 528: 1+1+1+9 = 12 dims
-  TOTAL: 1+1+2+1+5+9+9+500+12 = 540 dims
+  [546-557]    opponent farm summary (12 dims):
+      [546]    opp_money / 20000                                 1 dim
+      [547]    opp_num_plants / 100                              1 dim
+      [548]    opp_num_weeds / 100                               1 dim
+      [549]    opp_geese / 20                                    1 dim
+      [550]    opp_cows / 20                                     1 dim
+      [551]    opp_sheep / 20                                    1 dim
+      [552]    opp_coops / 20                                    1 dim
+      [553]    opp_pastures / 20                                 1 dim
+      [554-557] reserved placeholder slots (zeros)               4 dims
+  TOTAL: 46 (scalars) + 500 (tiles) + 12 (opp summary) = 558 dims
 """
 
 from __future__ import annotations
@@ -80,7 +84,9 @@ MARKET_BASE_PRICES: Dict[str, float] = {
     "WHEAT": 25, "CARROT": 35, "TOMATO": 60, "STRAWBERRY": 120, "MELON": 250,
     "EGG": 50, "MILK": 160, "WOOL": 200, "FERTILIZER": 100,
 }
-MAX_PRICE_NORM: float = 800.0  # heuristic upper bound (10× base max = 2500 quá lớn)
+MAX_PRICE_NORM: float = 800.0       # heuristic upper bound
+MAX_TREND_NORM: float = 5.0         # $/turn max rate of change
+MAX_VOLATILITY_NORM: float = 0.5    # std / mean
 
 # Tile type IDs
 TILE_EMPTY   = 0
@@ -96,10 +102,11 @@ CROP_TO_ID   = {c: i+1 for i, c in enumerate(CROP_NAMES)}    # 1-5
 ANIMAL_TO_ID = {a: i+6 for i, a in enumerate(ANIMAL_NAMES)}  # 6-8
 
 # ─── Observation vector size ──────────────────────────────────────────────────
-N_SCALAR  = 1 + 1 + 2 + 1 + 5 + 9 + 9   # step, day, pos, money, seeds, shed, prices
-N_TILE    = BOARD_SIZE * BOARD_SIZE * 5   # 500
-N_OPP     = 12                            # opponent summary
-OBS_SIZE  = N_SCALAR + N_TILE + N_OPP    # = 540
+# Scalars: step(1) + day(1) + pos(2) + money(1) + seeds(5) + shed(9) + prices(9) + trends(9) + volatilities(9) = 46
+N_SCALAR  = 1 + 1 + 2 + 1 + 5 + 9 + 9 + 9 + 9
+N_TILE    = BOARD_SIZE * BOARD_SIZE * 5          # 500
+N_OPP     = 12                                   # opponent summary
+OBS_SIZE  = N_SCALAR + N_TILE + N_OPP           # = 558
 
 
 def _safe_get(obj: Any, key: str, default: Any = None) -> Any:
@@ -113,19 +120,27 @@ def _clamp(val: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, val))
 
 
-def encode_obs(obs: Any, player_idx: int = 0) -> np.ndarray:
+def encode_obs(
+    obs: Any,
+    player_idx: int = 0,
+    price_tracker: Optional[Any] = None,
+) -> np.ndarray:
     """
     Chuyển obs từ kaggle_environments thành vector float32 shape (OBS_SIZE,).
 
     Args:
-        obs:        Observation object (hoặc dict) từ step[player_idx].observation.
-        player_idx: Index của agent (0 = us, 1 = opponent).
+        obs:           Observation object (hoặc dict) từ step[player_idx].observation.
+        player_idx:    Index của agent (0 = us, 1 = opponent).
+        price_tracker: Optional PriceTracker instance để tính trend & volatility.
 
     Returns:
-        np.ndarray shape (540,), dtype float32, tất cả giá trị trong [0, 1].
+        np.ndarray shape (558,), dtype float32, tất cả giá trị trong [0, 1].
     """
     vec = np.zeros(OBS_SIZE, dtype=np.float32)
     ptr = 0
+
+    if price_tracker is None:
+        price_tracker = getattr(obs, "price_tracker", None)
 
     # ── Lấy dữ liệu cơ bản ────────────────────────────────────────────────────
     step    = _safe_get(obs, "step", 0) or 0
@@ -183,7 +198,7 @@ def encode_obs(obs: Any, player_idx: int = 0) -> np.ndarray:
         vec[ptr] = _clamp(shed.get(prod, 0) / SHED_CAPACITY, 0, 1)
         ptr += 1
 
-    # ── [19-27] market prices (9 products) ────────────────────────────────────
+    # ── [19-27] market raw prices (9 products) ────────────────────────────────
     prices = market.get("prices", {}) if isinstance(market, dict) else _safe_get(market, "prices", {}) or {}
     if not isinstance(prices, dict):
         prices = {}
@@ -193,7 +208,29 @@ def encode_obs(obs: Any, player_idx: int = 0) -> np.ndarray:
         vec[ptr] = _clamp(float(price) / MAX_PRICE_NORM, 0, 1)
         ptr += 1
 
-    # ── [28-527] farm tiles (100 tiles × 5 dims) ──────────────────────────────
+    # ── [28-36] market price trends (9 products) ──────────────────────────────
+    # 0.5 = unchanged/flat, 1.0 = rising (+5$/turn), 0.0 = falling (-5$/turn)
+    for prod in PRODUCT_NAMES:
+        if price_tracker is not None and hasattr(price_tracker, "price_trend"):
+            trend = price_tracker.price_trend(prod, window=TURNS_PER_DAY)
+        else:
+            trend = 0.0
+        norm_trend = (trend / MAX_TREND_NORM) * 0.5 + 0.5
+        vec[ptr] = _clamp(norm_trend, 0.0, 1.0)
+        ptr += 1
+
+    # ── [37-45] market price volatilities (9 products) ────────────────────────
+    # 0.0 = stable, 1.0 = high volatility (std/mean >= 0.5)
+    for prod in PRODUCT_NAMES:
+        if price_tracker is not None and hasattr(price_tracker, "price_volatility"):
+            vol = price_tracker.price_volatility(prod, window=TURNS_PER_DAY)
+        else:
+            vol = 0.0
+        norm_vol = vol / MAX_VOLATILITY_NORM
+        vec[ptr] = _clamp(norm_vol, 0.0, 1.0)
+        ptr += 1
+
+    # ── [46-545] farm tiles (100 tiles × 5 dims) ──────────────────────────────
     tiles = my_farm.get("tiles", []) if isinstance(my_farm, dict) else []
     if not isinstance(tiles, (list, tuple)):
         tiles = []
@@ -258,7 +295,7 @@ def encode_obs(obs: Any, player_idx: int = 0) -> np.ndarray:
 
     ptr += BOARD_SIZE * BOARD_SIZE * 5  # advance ptr past tiles
 
-    # ── [528-539] opponent summary ────────────────────────────────────────────
+    # ── [546-557] opponent summary (12 dims) ──────────────────────────────────
     if not isinstance(opp_farm, dict):
         opp_farm = {k: _safe_get(opp_farm, k) for k in ["money", "tiles"]}
 
@@ -268,6 +305,9 @@ def encode_obs(obs: Any, player_idx: int = 0) -> np.ndarray:
 
     opp_tiles = opp_farm.get("tiles", []) if isinstance(opp_farm, dict) else []
     n_plants = n_weeds = 0
+    n_geese = n_cows = n_sheep = 0
+    n_coops = n_pastures = 0
+
     for row in (opp_tiles or []):
         for tile in (row or []):
             if tile is None or tile == "LOCKED":
@@ -276,16 +316,32 @@ def encode_obs(obs: Any, player_idx: int = 0) -> np.ndarray:
             k2 = t2.get("kind")
             if k2 == "PLANT":
                 n_plants += 1
+            elif k2 == "COOP":
+                n_coops += 1
+            elif k2 == "PASTURE":
+                n_pastures += 1
+            elif "animal" in t2:
+                an = t2.get("animal")
+                if an == "GOOSE":
+                    n_geese += 1
+                elif an == "COW":
+                    n_cows += 1
+                elif an == "SHEEP":
+                    n_sheep += 1
             elif k2 is None and "crop" not in t2 and tile != "LOCKED":
                 n_weeds += 1
 
     vec[ptr]     = _clamp(n_plants / 100.0, 0, 1)
     vec[ptr + 1] = _clamp(n_weeds / 100.0, 0, 1)
-    ptr += 2
+    vec[ptr + 2] = _clamp(n_geese / 20.0, 0, 1)
+    vec[ptr + 3] = _clamp(n_cows / 20.0, 0, 1)
+    vec[ptr + 4] = _clamp(n_sheep / 20.0, 0, 1)
+    vec[ptr + 5] = _clamp(n_coops / 20.0, 0, 1)
+    vec[ptr + 6] = _clamp(n_pastures / 20.0, 0, 1)
+    ptr += 7
 
-    # Opponent shed is not directly in obs for our player — use zeros (hidden info)
-    # public shed is not exposed, opponent private is not in obs
-    ptr += 9  # skip opp shed (unknown, leave 0)
+    # 4 reserved slots (zeros for hidden info / future signals)
+    ptr += 4
 
     assert ptr == OBS_SIZE, f"ptr={ptr} != OBS_SIZE={OBS_SIZE}"
     return vec
@@ -316,7 +372,12 @@ def decode_debug(vec: np.ndarray) -> Dict:
     ptr += 9
     info["prices"]     = {p: round(vec[ptr+i] * MAX_PRICE_NORM) for i, p in enumerate(PRODUCT_NAMES)}
     ptr += 9
-    # tiles: skip for brevity
+    info["trends"]     = {p: round((vec[ptr+i] - 0.5) * 2 * MAX_TREND_NORM, 2) for i, p in enumerate(PRODUCT_NAMES)}
+    ptr += 9
+    info["volatilities"] = {p: round(vec[ptr+i] * MAX_VOLATILITY_NORM, 3) for i, p in enumerate(PRODUCT_NAMES)}
+    ptr += 9
+
+    # tiles: sample non-empty tiles
     tile_data = []
     for y in range(BOARD_SIZE):
         for x in range(BOARD_SIZE):
@@ -326,12 +387,24 @@ def decode_debug(vec: np.ndarray) -> Dict:
             yield_u   = round(vec[tp+3] * GLOBAL_MAX_YIELD)
             if tile_type > 0:
                 tile_data.append((x, y, tile_type, crop_id, yield_u))
-    info["non_empty_tiles"] = tile_data[:10]  # max 10 để không quá dài
+    info["non_empty_tiles"] = tile_data[:10]
     ptr += BOARD_SIZE * BOARD_SIZE * 5
-    info["opp_money"]  = round(vec[ptr] * MAX_MONEY_NORM)
+
+    info["opp_money"]    = round(vec[ptr] * MAX_MONEY_NORM)
     ptr += 1
-    info["opp_plants"] = round(vec[ptr] * 100)
+    info["opp_plants"]   = round(vec[ptr] * 100)
     ptr += 1
-    info["opp_weeds"]  = round(vec[ptr] * 100)
+    info["opp_weeds"]    = round(vec[ptr] * 100)
+    ptr += 1
+    info["opp_geese"]    = round(vec[ptr] * 20)
+    ptr += 1
+    info["opp_cows"]     = round(vec[ptr] * 20)
+    ptr += 1
+    info["opp_sheep"]    = round(vec[ptr] * 20)
+    ptr += 1
+    info["opp_coops"]    = round(vec[ptr] * 20)
+    ptr += 1
+    info["opp_pastures"] = round(vec[ptr] * 20)
+    ptr += 1
 
     return info

@@ -1,0 +1,15 @@
+{
+  "name": "ppo_bc_finetuned",
+  "elo": 1100.0,
+  "version": "0.3",
+  "git_hash": "be610b5",
+  "description": "MaskablePPO fine-tuned from BC pretrained policy (14400 timesteps)",
+  "created_at": "2026-08-30T01:15:39.920396+00:00",
+  "extra": {
+    "total_timesteps": 14400,
+    "training_time_sec": 26.7530996799469,
+    "bc_base": "/home/student/Workspace/Kaggriculture/checkpoints/ppo_bc_pretrained.zip"
+  },
+  "model_weights_path": "/home/student/Workspace/Kaggriculture/checkpoints/ppo_bc_finetuned.zip",
+  "agent_type": "rl_ppo_bc"
+}

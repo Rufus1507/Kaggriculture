@@ -1,0 +1,33 @@
+{
+  "n_episodes": 20,
+  "opponent": "random",
+  "avg_money": 1894.0,
+  "min_money": 1300.0,
+  "max_money": 2080.0,
+  "win_rate_pct": 0.0,
+  "action_violations": 0,
+  "action_distribution": {
+    "['NORTH']": 0.19534075104311543,
+    "['SOUTH']": 0.1730180806675939,
+    "['EAST']": 0.21495132127955494,
+    "['WEST']": 0.2758692628650904,
+    "['PASS']": 0.06794158553546592,
+    "['WATER']": 0.049860917941585536,
+    "['HARVEST']": 0.0,
+    "['DIG']": 0.010500695410292072,
+    "['DROP']": 0.0,
+    "['PLANT', 'WHEAT']": 0.00013908205841446454,
+    "['PLANT', 'CARROT']": 0.0014603616133518776,
+    "['PLANT', 'TOMATO']": 0.00013908205841446454,
+    "['PLANT', 'STRAWBERRY']": 0.0002086230876216968,
+    "['PLANT', 'MELON']": 0.009874826147426982,
+    "['FERTILIZE']": 0.0,
+    "['BUILD_COOP']": 0.0,
+    "['BUILD_PASTURE']": 0.0006954102920723226,
+    "['CARE']": 0.0,
+    "['FEED']": 0.0,
+    "['COLLECT_FERTILIZER']": 0.0
+  },
+  "total_timesteps": 14400,
+  "training_time_sec": 26.7530996799469
+}

@@ -1,0 +1,37 @@
+{
+  "n_episodes": 60,
+  "bootstrap_mode": "none",
+  "total_transitions": 43140,
+  "collection_time_sec": 42.00450849533081,
+  "avg_money": 11571.966666666667,
+  "min_money": 10178.0,
+  "max_money": 19053.0,
+  "action_distribution": {
+    "['NORTH']": 0.17672693555864627,
+    "['SOUTH']": 0.09316179879462216,
+    "['EAST']": 0.07239221140472879,
+    "['WEST']": 0.17552155771905426,
+    "['PASS']": 0.001970329160871581,
+    "['WATER']": 0.40662957811775613,
+    "['HARVEST']": 0.011010662957811775,
+    "['DIG']": 0.021835883171070932,
+    "['DROP']": 0.0026425591098748263,
+    "['PLANT', 'WHEAT']": 4.636068613815485e-05,
+    "['PLANT', 'CARROT']": 4.636068613815485e-05,
+    "['PLANT', 'TOMATO']": 0.0,
+    "['PLANT', 'STRAWBERRY']": 0.0,
+    "['PLANT', 'MELON']": 0.03801576263328697,
+    "['FERTILIZE']": 0.0,
+    "['BUILD_COOP']": 0.0,
+    "['BUILD_PASTURE']": 0.0,
+    "['CARE']": 0.0,
+    "['FEED']": 0.0,
+    "['COLLECT_FERTILIZER']": 0.0
+  },
+  "raw_unmapped_actions": {},
+  "dataset_file": "/home/student/Workspace/Kaggriculture/data/bc_trajectories/expert_dataset.npz",
+  "obs_shape": [
+    43140,
+    558
+  ]
+}

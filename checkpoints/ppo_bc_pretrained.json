@@ -1,0 +1,17 @@
+{
+  "name": "ppo_bc_pretrained",
+  "elo": 1050.0,
+  "version": "0.2",
+  "git_hash": "be610b5",
+  "description": "Behavior Cloning pretrained policy from Planner (Goose-only) — Val Acc 96.1%",
+  "created_at": "2026-08-30T01:14:36.482391+00:00",
+  "extra": {
+    "best_val_acc": 96.105702364395,
+    "training_time_sec": 7.797979116439819,
+    "epochs": 30,
+    "avg_money_eval": 2007.0,
+    "dataset": "/home/student/Workspace/Kaggriculture/data/bc_trajectories/expert_dataset.npz"
+  },
+  "model_weights_path": "/home/student/Workspace/Kaggriculture/checkpoints/ppo_bc_pretrained.zip",
+  "agent_type": "rl_bc_pretrained"
+}

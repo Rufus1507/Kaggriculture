@@ -2,12 +2,12 @@
   "name": "ppo_baseline",
   "elo": 1000.0,
   "version": "0.1",
-  "git_hash": null,
+  "git_hash": "4353d0f",
   "description": "Baseline MaskablePPO (14.4k steps vs random)",
-  "created_at": "2026-08-24T03:02:48.974848+00:00",
+  "created_at": "2026-08-30T00:25:51.654049+00:00",
   "extra": {
     "total_timesteps": 14400,
-    "training_time_sec": 47.77672743797302,
+    "training_time_sec": 27.060747861862183,
     "opponent": "random"
   },
   "model_weights_path": "/home/student/Workspace/Kaggriculture/checkpoints/ppo_baseline.zip",

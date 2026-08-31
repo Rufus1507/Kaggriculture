@@ -1,54 +1,932 @@
 [
   {
-    "seed": 42,
+    "seed": 10205,
+    "planner": "goose_only",
     "n_direct": 719,
     "n_wrapper": 719,
     "min_turns": 719,
-    "matches": 719,
-    "match_rate": 100.0,
-    "mismatches": [],
+    "matches": 707,
+    "match_rate": 98.33101529902642,
+    "mismatches": [
+      {
+        "turn": 526,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 9
+      },
+      {
+        "turn": 550,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 9
+      },
+      {
+        "turn": 573,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 9
+      },
+      {
+        "turn": 620,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 9
+      },
+      {
+        "turn": 623,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 9
+      },
+      {
+        "turn": 646,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 9
+      },
+      {
+        "turn": 657,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 9
+      },
+      {
+        "turn": 661,
+        "direct_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "direct_action_id": 9,
+        "wrapper_action_id": 10
+      },
+      {
+        "turn": 664,
+        "direct_action": [
+          "PLANT",
+          "WHEAT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "direct_action_id": 9,
+        "wrapper_action_id": 10
+      },
+      {
+        "turn": 695,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "EAST"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 2
+      },
+      {
+        "turn": 717,
+        "direct_action": [
+          "EAST"
+        ],
+        "wrapper_action": [
+          "WEST"
+        ],
+        "direct_action_id": 2,
+        "wrapper_action_id": 3
+      },
+      {
+        "turn": 718,
+        "direct_action": [
+          "PASS"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 4,
+        "wrapper_action_id": 0
+      }
+    ],
     "length_mismatch": false,
-    "direct_money": 5031.0,
-    "wrapper_money": 4736.0
+    "direct_money": 10811.0,
+    "wrapper_money": 11062.0
+  },
+  {
+    "seed": 42,
+    "planner": "goose_only",
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 404,
+    "match_rate": 56.189151599443676,
+    "mismatches": [
+      {
+        "turn": 162,
+        "direct_action": [
+          "PICKUP",
+          "WHEAT",
+          3
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 20,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 163,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 164,
+        "direct_action": [
+          "FEED"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 18,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 165,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 166,
+        "direct_action": [
+          "FEED"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 18,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 168,
+        "direct_action": [
+          "PICKUP",
+          "WHEAT",
+          1
+        ],
+        "wrapper_action": [
+          "WEST"
+        ],
+        "direct_action_id": 20,
+        "wrapper_action_id": 3
+      },
+      {
+        "turn": 169,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "EAST"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 2
+      },
+      {
+        "turn": 170,
+        "direct_action": [
+          "FEED"
+        ],
+        "wrapper_action": [
+          "PICKUP",
+          "GOOSE",
+          1
+        ],
+        "direct_action_id": 18,
+        "wrapper_action_id": 21
+      },
+      {
+        "turn": 171,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 173,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "PLACE",
+          "GOOSE"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 24
+      },
+      {
+        "turn": 174,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "CARE"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 17
+      },
+      {
+        "turn": 176,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 177,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "PICKUP",
+          "WHEAT",
+          2
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 20
+      },
+      {
+        "turn": 179,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 180,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "FEED"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 18
+      },
+      {
+        "turn": 182,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 183,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "PICKUP",
+          "GOOSE",
+          1
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 21
+      },
+      {
+        "turn": 185,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "PLACE",
+          "GOOSE"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 24
+      },
+      {
+        "turn": 186,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "FEED"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 18
+      },
+      {
+        "turn": 187,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "CARE"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 17
+      }
+    ],
+    "length_mismatch": false,
+    "direct_money": 4495.0,
+    "wrapper_money": 10606.0
   },
   {
     "seed": 123,
+    "planner": "goose_only",
     "n_direct": 719,
     "n_wrapper": 719,
     "min_turns": 719,
-    "matches": 719,
-    "match_rate": 100.0,
-    "mismatches": [],
+    "matches": 718,
+    "match_rate": 99.86091794158554,
+    "mismatches": [
+      {
+        "turn": 647,
+        "direct_action": [
+          "WEST"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 3,
+        "wrapper_action_id": 1
+      }
+    ],
     "length_mismatch": false,
-    "direct_money": 5156.0,
-    "wrapper_money": 5408.0
+    "direct_money": 5310.0,
+    "wrapper_money": 5567.0
   },
   {
     "seed": 777,
+    "planner": "goose_only",
     "n_direct": 719,
     "n_wrapper": 719,
     "min_turns": 719,
-    "matches": 719,
-    "match_rate": 100.0,
-    "mismatches": [],
+    "matches": 291,
+    "match_rate": 40.47287899860918,
+    "mismatches": [
+      {
+        "turn": 162,
+        "direct_action": [
+          "PICKUP",
+          "WHEAT",
+          3
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 20,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 163,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 164,
+        "direct_action": [
+          "FEED"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 18,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 165,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 166,
+        "direct_action": [
+          "FEED"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 18,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 168,
+        "direct_action": [
+          "PICKUP",
+          "WHEAT",
+          1
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 20,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 169,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 170,
+        "direct_action": [
+          "FEED"
+        ],
+        "wrapper_action": [
+          "PICKUP",
+          "GOOSE",
+          1
+        ],
+        "direct_action_id": 18,
+        "wrapper_action_id": 21
+      },
+      {
+        "turn": 171,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 173,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "PLACE",
+          "GOOSE"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 24
+      },
+      {
+        "turn": 174,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "CARE"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 17
+      },
+      {
+        "turn": 176,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 177,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "PICKUP",
+          "WHEAT",
+          2
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 20
+      },
+      {
+        "turn": 179,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 180,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "FEED"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 18
+      },
+      {
+        "turn": 182,
+        "direct_action": [
+          "PICKUP",
+          "WHEAT",
+          2
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 20,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 183,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "PICKUP",
+          "GOOSE",
+          1
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 21
+      },
+      {
+        "turn": 185,
+        "direct_action": [
+          "FEED"
+        ],
+        "wrapper_action": [
+          "PLACE",
+          "GOOSE"
+        ],
+        "direct_action_id": 18,
+        "wrapper_action_id": 24
+      },
+      {
+        "turn": 186,
+        "direct_action": [
+          "CARE"
+        ],
+        "wrapper_action": [
+          "FEED"
+        ],
+        "direct_action_id": 17,
+        "wrapper_action_id": 18
+      },
+      {
+        "turn": 187,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "CARE"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 17
+      }
+    ],
     "length_mismatch": false,
-    "direct_money": 4799.0,
-    "wrapper_money": 4908.0
+    "direct_money": 4760.0,
+    "wrapper_money": 9305.0
   },
   {
     "seed": 2024,
+    "planner": "goose_only",
     "n_direct": 719,
     "n_wrapper": 719,
     "min_turns": 719,
-    "matches": 719,
-    "match_rate": 100.0,
-    "mismatches": [],
+    "matches": 596,
+    "match_rate": 82.89290681502086,
+    "mismatches": [
+      {
+        "turn": 335,
+        "direct_action": [
+          "NORTH"
+        ],
+        "wrapper_action": [
+          "WEST"
+        ],
+        "direct_action_id": 0,
+        "wrapper_action_id": 3
+      },
+      {
+        "turn": 359,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "WEST"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 3
+      },
+      {
+        "turn": 383,
+        "direct_action": [
+          "WEST"
+        ],
+        "wrapper_action": [
+          "NORTH"
+        ],
+        "direct_action_id": 3,
+        "wrapper_action_id": 0
+      },
+      {
+        "turn": 431,
+        "direct_action": [
+          "WEST"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 3,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 479,
+        "direct_action": [
+          "WEST"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 3,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 526,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "TOMATO"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 11
+      },
+      {
+        "turn": 562,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "WEST"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 3
+      },
+      {
+        "turn": 563,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 10
+      },
+      {
+        "turn": 564,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "WATER"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 5
+      },
+      {
+        "turn": 565,
+        "direct_action": [
+          "SOUTH"
+        ],
+        "wrapper_action": [
+          "WEST"
+        ],
+        "direct_action_id": 1,
+        "wrapper_action_id": 3
+      },
+      {
+        "turn": 566,
+        "direct_action": [
+          "EAST"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "direct_action_id": 2,
+        "wrapper_action_id": 10
+      },
+      {
+        "turn": 567,
+        "direct_action": [
+          "HARVEST"
+        ],
+        "wrapper_action": [
+          "WATER"
+        ],
+        "direct_action_id": 6,
+        "wrapper_action_id": 5
+      },
+      {
+        "turn": 568,
+        "direct_action": [
+          "EAST"
+        ],
+        "wrapper_action": [
+          "SOUTH"
+        ],
+        "direct_action_id": 2,
+        "wrapper_action_id": 1
+      },
+      {
+        "turn": 569,
+        "direct_action": [
+          "DROP"
+        ],
+        "wrapper_action": [
+          "DIG"
+        ],
+        "direct_action_id": 8,
+        "wrapper_action_id": 7
+      },
+      {
+        "turn": 570,
+        "direct_action": [
+          "WEST"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "direct_action_id": 3,
+        "wrapper_action_id": 10
+      },
+      {
+        "turn": 571,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "WATER"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 5
+      },
+      {
+        "turn": 572,
+        "direct_action": [
+          "WATER"
+        ],
+        "wrapper_action": [
+          "EAST"
+        ],
+        "direct_action_id": 5,
+        "wrapper_action_id": 2
+      },
+      {
+        "turn": 573,
+        "direct_action": [
+          "WEST"
+        ],
+        "wrapper_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "direct_action_id": 3,
+        "wrapper_action_id": 10
+      },
+      {
+        "turn": 574,
+        "direct_action": [
+          "PLANT",
+          "CARROT"
+        ],
+        "wrapper_action": [
+          "WATER"
+        ],
+        "direct_action_id": 10,
+        "wrapper_action_id": 5
+      },
+      {
+        "turn": 575,
+        "direct_action": [
+          "WATER"
+        ],
+        "wrapper_action": [
+          "EAST"
+        ],
+        "direct_action_id": 5,
+        "wrapper_action_id": 2
+      }
+    ],
     "length_mismatch": false,
-    "direct_money": 4161.0,
-    "wrapper_money": 4644.0
+    "direct_money": 10972.0,
+    "wrapper_money": 13256.0
   },
   {
-    "seed": 9999,
+    "seed": 10205,
+    "planner": "v1",
     "n_direct": 719,
     "n_wrapper": 719,
     "min_turns": 719,
@@ -56,7 +934,59 @@
     "match_rate": 100.0,
     "mismatches": [],
     "length_mismatch": false,
-    "direct_money": 5079.0,
-    "wrapper_money": 4320.0
+    "direct_money": 4603.0,
+    "wrapper_money": 4861.0
+  },
+  {
+    "seed": 42,
+    "planner": "v1",
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 4585.0,
+    "wrapper_money": 4652.0
+  },
+  {
+    "seed": 123,
+    "planner": "v1",
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 5299.0,
+    "wrapper_money": 5339.0
+  },
+  {
+    "seed": 777,
+    "planner": "v1",
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 4396.0,
+    "wrapper_money": 4579.0
+  },
+  {
+    "seed": 2024,
+    "planner": "v1",
+    "n_direct": 719,
+    "n_wrapper": 719,
+    "min_turns": 719,
+    "matches": 719,
+    "match_rate": 100.0,
+    "mismatches": [],
+    "length_mismatch": false,
+    "direct_money": 4574.0,
+    "wrapper_money": 4245.0
   }
 ]

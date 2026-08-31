@@ -30,7 +30,7 @@ from rl.action_encoder import (
 def collect_expert_dataset(
     n_episodes_per_opponent: int = 30,
     out_dir: Path = _ROOT / "data" / "bc_trajectories",
-    bootstrap_mode: str = "none",  # "none" để tránh kẹt loop PICKUP (do action space thiếu PICKUP/PLACE)
+    bootstrap_mode: str = "goose_only",  # "goose_only" để thu thập đầy đủ chuỗi chăn nuôi (PICKUP, PLACE, FEED, CARE)
 ) -> Dict:
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -53,13 +53,10 @@ def collect_expert_dataset(
         for seed_idx in range(n_episodes_per_opponent):
             seed = 10000 + seed_idx * 7 + (1 if opp == "starter" else 2)
             planner = Planner(bootstrap_mode=bootstrap_mode)
+            cur_plan = [None]
 
-            def market_policy(obs, _p=planner):
-                try:
-                    dec = _p.decide(obs)
-                    return dec.get("market", [])
-                except Exception:
-                    return []
+            def market_policy(obs):
+                return cur_plan[0].get("market", []) if cur_plan[0] else []
 
             env = KaggricultureEnv(
                 player_idx=0,
@@ -76,8 +73,8 @@ def collect_expert_dataset(
                 raw_obs = info["raw_obs"]
                 mask = info["action_mask"]
 
-                plan = planner.decide(raw_obs)
-                farmer_act = plan.get("farmer", ["PASS"])
+                cur_plan[0] = planner.decide(raw_obs)
+                farmer_act = cur_plan[0].get("farmer", ["PASS"])
 
                 act_id = encode_farmer_action(farmer_act)
 
@@ -148,9 +145,13 @@ def collect_expert_dataset(
     print(f"Thời gian thu thập: {elapsed:.1f}s")
     print(f"Tiền trung bình của Expert: ${stats['avg_money']:.0f} (min=${stats['min_money']:.0f}, max=${stats['max_money']:.0f})")
     print("\nPhân bố hành động của Expert:")
-    for act_str, pct in sorted(dist.items(), key=lambda x: -x[1]):
-        count = action_counts[encode_farmer_action(eval(act_str))]
-        print(f"  {act_str:<30} {pct*100:5.2f}% ({count:>5} lần)")
+    for i in sorted(range(N_FARMER_ACTIONS), key=lambda x: -action_counts[x]):
+        act_list = decode_farmer_action(i)
+        act_str = str(act_list)
+        pct = dist[act_str]
+        count = action_counts[i]
+        if count > 0:
+            print(f"  Action {i:2d} {act_str:<30} {pct*100:5.2f}% ({count:>5} lần)")
 
     if raw_unmapped_actions:
         print("\nCác action không nằm trong discrete list (được map về PASS):")
@@ -161,4 +162,4 @@ def collect_expert_dataset(
 
 
 if __name__ == "__main__":
-    collect_expert_dataset(n_episodes_per_opponent=30, bootstrap_mode="none")
+    collect_expert_dataset(n_episodes_per_opponent=30, bootstrap_mode="goose_only")

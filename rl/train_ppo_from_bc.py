@@ -116,16 +116,18 @@ def evaluate_agent(
 def finetune_ppo(
     bc_model_path: Path = _ROOT / "checkpoints" / "ppo_bc_pretrained.zip",
     total_timesteps: int = 14400,
+    learning_rate: float = 3e-5,
     seed: int = 42,
+    log_dir_name: str = "ppo_from_bc",
 ) -> Tuple[MaskablePPO, Dict]:
     _ew_module.STEP_REWARD_SCALE = 0.0  # Sparse terminal reward
 
-    log_dir = _ROOT / "logs" / "ppo_from_bc"
+    log_dir = _ROOT / "logs" / log_dir_name
     log_dir.mkdir(parents=True, exist_ok=True)
     checkpoints_dir = _ROOT / "checkpoints"
 
     print("=" * 65)
-    print(f"BẮT ĐẦU FINE-TUNE PPO TỪ BC PRETRAINED ({total_timesteps} timesteps)")
+    print(f"BẮT ĐẦU FINE-TUNE PPO TỪ BC PRETRAINED ({total_timesteps} timesteps, lr={learning_rate})")
     print(f"BC weights: {bc_model_path}")
     print(f"Sparse Terminal Reward (STEP_REWARD_SCALE=0.0)")
     print("=" * 65)
@@ -138,14 +140,15 @@ def finetune_ppo(
         market_policy=market_policy,
     )
     masked_env = ActionMasker(base_env, mask_fn)
-    env = Monitor(masked_env, filename=str(log_dir / "monitor.csv"))
+    monitor_path = log_dir / "monitor.csv"
+    env = Monitor(masked_env, filename=str(monitor_path))
 
     # Load model từ BC pretrained weights
-    print("Đang nạp trọng số BC pretrained vào MaskablePPO...")
+    print(f"Đang nạp trọng số BC pretrained vào MaskablePPO (lr={learning_rate})...")
     model = MaskablePPO.load(
         str(bc_model_path),
         env=env,
-        learning_rate=1e-4,   # Lower LR for fine-tuning to preserve BC prior
+        learning_rate=learning_rate,   # Lower LR for fine-tuning to preserve BC prior
         n_steps=720,
         batch_size=64,
         n_epochs=10,
@@ -162,6 +165,29 @@ def finetune_ppo(
     elapsed = time.time() - t0
     print(f"✓ Fine-tuning PPO hoàn tất sau {elapsed:.1f}s")
 
+    # Đọc monitor.csv để phân tích learning curve từng episode
+    ep_rewards = []
+    if monitor_path.exists():
+        with open(monitor_path, "r") as f:
+            for line in f:
+                if line.startswith("#") or line.startswith("r,") or not line.strip():
+                    continue
+                parts = line.strip().split(",")
+                if len(parts) >= 1:
+                    try:
+                        r = float(parts[0])
+                        ep_rewards.append(r * 3000.0)  # quy đổi về tiền
+                    except ValueError:
+                        pass
+
+    print("\n" + "=" * 65)
+    print("ĐƯỜNG CONG TIỀN TRONG QUÁ TRÌNH TRAINING (TỪNG EPISODE):")
+    print("=" * 65)
+    for i, m in enumerate(ep_rewards):
+        bar = "█" * int(min(50, m / 200))
+        print(f"  Ep {i+1:>2} ({(i+1)*720:>5} steps): ${m:>7.1f} {bar}")
+    print("=" * 65)
+
     # Save model weights
     weights_path = checkpoints_dir / "ppo_bc_finetuned.zip"
     model.save(str(weights_path))
@@ -172,11 +198,13 @@ def finetune_ppo(
         name="ppo_bc_finetuned",
         elo=1100.0,
         version="0.3",
-        description=f"MaskablePPO fine-tuned from BC pretrained policy ({total_timesteps} timesteps)",
+        description=f"MaskablePPO fine-tuned from BC pretrained policy ({total_timesteps} timesteps, lr={learning_rate})",
         extra={
             "total_timesteps": total_timesteps,
+            "learning_rate": learning_rate,
             "training_time_sec": elapsed,
             "bc_base": str(bc_model_path),
+            "training_episode_moneys": ep_rewards,
         },
         model_weights_path=str(weights_path),
         agent_type="rl_ppo_bc",
@@ -188,12 +216,15 @@ def finetune_ppo(
     print("\nĐang đánh giá PPO+BC fine-tuned vs random (20 episodes)...")
     eval_res = evaluate_agent(model, n_episodes=20, opponent="random")
     eval_res["total_timesteps"] = total_timesteps
+    eval_res["learning_rate"] = learning_rate
     eval_res["training_time_sec"] = elapsed
+    eval_res["training_episode_moneys"] = ep_rewards
 
     with open(log_dir / "eval_report.json", "w", encoding="utf-8") as f:
         json.dump(eval_res, f, indent=2, ensure_ascii=False)
 
     return model, eval_res
+
 
 
 def generate_3_way_comparison() -> Dict:

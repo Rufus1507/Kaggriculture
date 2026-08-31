@@ -212,6 +212,7 @@ class KaggricultureEnv(gym.Env):
 
         # Decode action
         farmer_action = decode_farmer_action(int(action))
+        farmer_action = self._resolve_farmer_action(farmer_action, self._obs)
         self._last_farmer_action = farmer_action
 
         # Snapshot farm TRƯỚC step để detect action success
@@ -304,21 +305,37 @@ class KaggricultureEnv(gym.Env):
         except Exception:
             return {}
 
+    def _get_opponent_action(self, state: Any) -> Dict:
+        """Lấy action của opponent tại step hiện tại."""
+        opp_idx = 1 - self.player_idx
+        if not state or len(state) <= opp_idx:
+            return {"farmer": ["PASS"], "hands": [], "market": []}
+
+        try:
+            opp_obs = state[opp_idx].observation
+            if callable(self.opponent):
+                res = self.opponent(opp_obs)
+                return res if isinstance(res, dict) else {"farmer": ["PASS"], "hands": [], "market": []}
+
+            if isinstance(self.opponent, str) and self._env is not None:
+                if self.opponent in getattr(self._env, "agents", {}):
+                    opp_fn = self._env.agents[self.opponent]
+                    res = opp_fn(opp_obs)
+                    return res if isinstance(res, dict) else {"farmer": ["PASS"], "hands": [], "market": []}
+        except Exception as e:
+            logger.warning("get_opponent_action error: %s", e)
+
+        return {"farmer": ["PASS"], "hands": [], "market": []}
+
     def _build_action_list(self, state: Any, my_action: Dict) -> List[Any]:
         """
         Tạo list actions [action_player0, action_player1] cho env.step().
-
-        Player ta dùng my_action; opponent dùng dummy (kaggle sẽ call opponent function).
         """
-        # kaggle_environments.step() nhận list actions theo thứ tự player index
-        # Opponent được handle tự động nếu là string; nhưng ta phải cung cấp action cho tất cả player
-        # Khi opponent là string (built-in), kaggle sẽ gọi built-in agent cho player đó
-        # Ta chỉ cần cung cấp action của player ta; set None cho opponent
-
+        opp_action = self._get_opponent_action(state)
         if self.player_idx == 0:
-            return [my_action, None]
+            return [my_action, opp_action]
         else:
-            return [None, my_action]
+            return [opp_action, my_action]
 
     def _is_done(self, state: Any) -> bool:
         """Kiểm tra episode đã kết thúc chưa."""
@@ -409,15 +426,18 @@ class KaggricultureEnv(gym.Env):
             if not isinstance(farms, list) or len(farms) <= self.player_idx:
                 return {}
             f = farms[self.player_idx]
+            private = getattr(obs, "private", {}) or (obs.get("private", {}) if isinstance(obs, dict) else {})
+            if not isinstance(private, dict):
+                private = vars(private) if hasattr(private, "__dict__") else {}
+            shed = private.get("shed", {})
+            invs = private.get("inventories", [{}])
+            inv = invs[0] if (isinstance(invs, list) and len(invs) > 0 and isinstance(invs[0], dict)) else {}
+
             if isinstance(f, dict):
                 tiles = f.get("tiles", [])
-                shed = f.get("shed", {})
-                inv = f.get("farmerInventory", {})
                 money = float(f.get("money", 3000.0))
             else:
                 tiles = getattr(f, "tiles", [])
-                shed = getattr(f, "shed", {})
-                inv = getattr(f, "farmerInventory", {})
                 money = float(getattr(f, "money", 3000.0))
 
             # Count plants, animals
@@ -447,6 +467,51 @@ class KaggricultureEnv(gym.Env):
             }
         except Exception:
             return {}
+
+    def _resolve_farmer_action(self, action: List[str], obs: Any) -> List[str]:
+        """
+        Đảm bảo các action dạng ["PICKUP", item] hoặc ["PLACE", item]
+        có đúng định dạng tham số mà kaggriculture engine yêu cầu:
+          - ["PICKUP", "WHEAT"] -> ["PICKUP", "WHEAT", count]
+          - ["PICKUP", animal]  -> ["PICKUP", animal, 1]
+          - ["PLACE", animal]   -> ["PLACE", animal]
+        """
+        if not action or not isinstance(action, list):
+            return ["PASS"]
+
+        op = action[0].upper()
+        if op == "PICKUP":
+            item = action[1].upper() if len(action) >= 2 else "WHEAT"
+            if len(action) >= 3:
+                return [op, item, action[2]]
+            if item == "WHEAT":
+                private = getattr(obs, "private", {}) or (obs.get("private", {}) if isinstance(obs, dict) else {})
+                shed = private.get("shed", {}) if isinstance(private, dict) else {}
+                w_shed = shed.get("WHEAT", 1) if isinstance(shed, dict) else 1
+
+                # Đếm số lượng animal cần ăn trên farm để lấy đúng lượng wheat
+                farms = getattr(obs, "farms", []) or (obs.get("farms", []) if isinstance(obs, dict) else [])
+                need_feed = 0
+                if isinstance(farms, list) and len(farms) > self.player_idx:
+                    farm = farms[self.player_idx]
+                    tiles = farm.get("tiles", []) if isinstance(farm, dict) else getattr(farm, "tiles", [])
+                    for row in (tiles or []):
+                        for tile in (row or []):
+                            if tile is None or tile == "LOCKED":
+                                continue
+                            t = tile if isinstance(tile, dict) else (vars(tile) if hasattr(tile, "__dict__") else {})
+                            if t.get("animal"):
+                                if not t.get("fed_today", False):
+                                    need_feed += 1
+                count = min(w_shed, max(1, need_feed + 1)) if need_feed > 0 else min(w_shed, 2)
+                return ["PICKUP", "WHEAT", max(1, count)]
+            else:
+                return ["PICKUP", item, 1]
+        elif op == "PLACE":
+            item = action[1].upper() if len(action) >= 2 else "GOOSE"
+            return ["PLACE", item]
+
+        return action
 
     def _action_succeeded(self, action_name: str, prev: Dict, cur: Dict) -> bool:
         """

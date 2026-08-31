@@ -78,7 +78,7 @@ def run_wrapper_episode_v1(opponent: str = "random") -> Dict:
                "obs_shapes_ok": bool, "mask_ok": bool}
     """
     from rl.env_wrapper import KaggricultureEnv
-    from rl.action_encoder import encode_farmer_action
+    from rl.action_encoder import encode_farmer_action, N_FARMER_ACTIONS
     from agent.planner_v1 import PlannerV1
 
     planner = PlannerV1()
@@ -118,7 +118,7 @@ def run_wrapper_episode_v1(opponent: str = "random") -> Dict:
         action_id = encode_farmer_action(farmer_action_list)
 
         # Kiểm tra action mask
-        mask = info.get("action_mask", np.ones(20))
+        mask = info.get("action_mask", np.ones(N_FARMER_ACTIONS))
         mask_ok_list.append(mask.sum() >= 1.0)  # ít nhất PASS phải hợp lệ
 
         obs_vec, reward, terminated, truncated, info = env.step(action_id)

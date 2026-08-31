@@ -1,0 +1,3 @@
+=== KẾT QUẢ XÁC NHẬN 2 SEEDS (WRAPPER VS DIRECT) ===
+Seed 10205: Direct=$10,837 | Wrapper=$4,156 | Match=55.9% | KHÔNG ĐẠT
+Seed 42: Direct=$9,263 | Wrapper=$11,259 | Match=50.9% | KHÔNG ĐẠT

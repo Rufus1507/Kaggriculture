@@ -293,9 +293,7 @@ class Planner:
                         if state.money - roi.cost > 300:
                             orders.append(["BUY_ANIMAL", best_animal, 1])
                 elif bootstrap_mode == "composite_v2":
-                    from agent.economic_model import EconomicModel
-                    em = EconomicModel()
-                    ranked = em.ranked_animals_composite_v2(state, available_only=True)
+                    ranked = self.livestock_manager.ranked_animals_by_roi(state, available_only=True, use_composite=True)
                     if ranked:
                         best_animal, _ = ranked[0]
                         roi = ANIMAL_ROI_TABLE[best_animal]

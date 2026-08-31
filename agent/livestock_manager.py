@@ -370,10 +370,8 @@ class LivestockManager:
 
             # Tính Composite Score
             # 1. Shadow price per turn = best viable crop PPD / 24 turns
-            from agent.crop_manager import CROP_ROI_TABLE as _CROP_ROI  # noqa: local import OK, no circular
-            from agent.state import CROPS as _CROPS
             best_crop_ppd = 0.0
-            for crop_name, crop_roi in _CROP_ROI.items():
+            for crop_name, crop_roi in CROP_ROI_TABLE.items():
                 if not crop_roi.viable_at_day(state.day, days_left):
                     continue
                 cp = state.market.prices.get(crop_name, crop_roi.base_price)

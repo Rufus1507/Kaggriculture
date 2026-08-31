@@ -1,0 +1,72 @@
+[
+  {
+    "seed": 10205,
+    "direct": 11083.0,
+    "wrapper": 11009.0,
+    "diff": 74.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 42,
+    "direct": 10500.0,
+    "wrapper": 10927.0,
+    "diff": 427.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 100,
+    "direct": 10517.0,
+    "wrapper": 11708.0,
+    "diff": 1191.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 200,
+    "direct": 10934.0,
+    "wrapper": 11512.0,
+    "diff": 578.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 300,
+    "direct": 4828.0,
+    "wrapper": 4922.0,
+    "diff": 94.0,
+    "status": "C\u1ea7n theo d\u00f5i"
+  },
+  {
+    "seed": 400,
+    "direct": 10977.0,
+    "wrapper": 12094.0,
+    "diff": 1117.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 500,
+    "direct": 11130.0,
+    "wrapper": 11057.0,
+    "diff": 73.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 777,
+    "direct": 4874.0,
+    "wrapper": 11764.0,
+    "diff": 6890.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 1234,
+    "direct": 6845.0,
+    "wrapper": 11039.0,
+    "diff": 4194.0,
+    "status": "\u0110\u1ea0T (Baseline cao)"
+  },
+  {
+    "seed": 2024,
+    "direct": 13838.0,
+    "wrapper": 5624.0,
+    "diff": 8214.0,
+    "status": "C\u1ea7n theo d\u00f5i"
+  }
+]

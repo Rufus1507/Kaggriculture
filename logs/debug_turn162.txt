@@ -1,0 +1,64 @@
+=== TURN 158 ===
+Direct  : Farmer=['NORTH'] Market=[['BUY_PRODUCT', 'WHEAT', 3]]
+          Money=959.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{}]
+Wrapper : Farmer=['NORTH'] Market=[['BUY_PRODUCT', 'WHEAT', 3]] ActID=0
+          Money=959.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{}]
+
+=== TURN 159 ===
+Direct  : Farmer=['SOUTH'] Market=[['SELL', 'WHEAT', 3]]
+          Money=872.0 Shed={'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{}]
+Wrapper : Farmer=['SOUTH'] Market=[['SELL', 'WHEAT', 3]] ActID=1
+          Money=872.0 Shed={'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{}]
+
+=== TURN 160 ===
+Direct  : Farmer=['NORTH'] Market=[['BUY_PRODUCT', 'WHEAT', 3]]
+          Money=959.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{}]
+Wrapper : Farmer=['NORTH'] Market=[['BUY_PRODUCT', 'WHEAT', 3]] ActID=0
+          Money=959.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{}]
+
+=== TURN 161 ===
+Direct  : Farmer=['SOUTH'] Market=[]
+          Money=872.0 Shed={'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{}]
+Wrapper : Farmer=['SOUTH'] Market=[] ActID=1
+          Money=872.0 Shed={'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{}]
+
+=== TURN 162 ===
+Direct  : Farmer=['PICKUP', 'WHEAT', 3] Market=[['SELL', 'WHEAT', 3]]
+          Money=872.0 Shed={'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{}]
+Wrapper : Farmer=['PICKUP', 'WHEAT', 3] Market=[['SELL', 'WHEAT', 3]] ActID=20
+          Money=872.0 Shed={'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{}]
+
+=== TURN 163 ===
+Direct  : Farmer=['NORTH'] Market=[]
+          Money=872.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{'WHEAT': 3}]
+Wrapper : Farmer=['NORTH'] Market=[] ActID=0
+          Money=872.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 4] Inv=[{'WHEAT': 3}]
+
+=== TURN 164 ===
+Direct  : Farmer=['FEED'] Market=[]
+          Money=872.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{'WHEAT': 3}]
+Wrapper : Farmer=['FEED'] Market=[] ActID=18
+          Money=872.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{'WHEAT': 3}]
+
+=== TURN 165 ===
+Direct  : Farmer=['NORTH'] Market=[]
+          Money=872.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{'WHEAT': 2}]
+Wrapper : Farmer=['NORTH'] Market=[] ActID=0
+          Money=872.0 Shed={'WHEAT': 0, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}
+          FarmerPos=[4, 3] Inv=[{'WHEAT': 2}]
+

@@ -24,18 +24,26 @@ sys.path.insert(0, str(_ROOT))
 logging.basicConfig(level=logging.WARNING)
 
 from kaggle_environments import make
+from agent.planner import Planner
 from agent.planner_v1 import PlannerV1
 from rl.action_encoder import encode_farmer_action, decode_farmer_action
 
 
 # ─── Direct run ──────────────────────────────────────────────────────────────
 
-def run_direct(seed: int, episode_steps: int = 720) -> Tuple[List[dict], float]:
+def _make_planner(planner_name: str):
+    """Tạo planner theo tên: 'goose_only' (Planner bootstrap) hoặc 'v1' (PlannerV1 có chăn nuôi)."""
+    if planner_name == "v1":
+        return PlannerV1()
+    return Planner(bootstrap_mode="goose_only")
+
+
+def run_direct(seed: int, episode_steps: int = 720, planner_name: str = "goose_only") -> Tuple[List[dict], float]:
     """
-    Chạy PlannerV1 trực tiếp qua env.run(), log farmer action mỗi turn.
+    Chạy planner trực tiếp qua env.run(), log farmer action mỗi turn.
     Returns (turn_logs, final_money).
     """
-    planner = PlannerV1()
+    planner = _make_planner(planner_name)
     turn_logs: List[dict] = []
 
     def agent_fn(obs, config):
@@ -64,24 +72,21 @@ def run_direct(seed: int, episode_steps: int = 720) -> Tuple[List[dict], float]:
 
 # ─── Wrapper run ─────────────────────────────────────────────────────────────
 
-def run_wrapper(seed: int, episode_steps: int = 720) -> Tuple[List[dict], float]:
+def run_wrapper(seed: int, episode_steps: int = 720, planner_name: str = "goose_only") -> Tuple[List[dict], float]:
     """
-    Chạy PlannerV1 qua KaggricultureEnv step-by-step.
+    Chạy planner qua KaggricultureEnv step-by-step.
     Dùng raw obs để gọi planner.decide() tương tự direct run.
     Returns (turn_logs, final_money).
     """
     from rl.env_wrapper import KaggricultureEnv
 
-    planner = PlannerV1()
+    planner = _make_planner(planner_name)
     turn_logs: List[dict] = []
+    cur_plan = [None]
 
     # market_policy dùng planner market orders (giống direct run)
     def market_policy(obs):
-        try:
-            action = planner.decide(obs)
-            return action.get("market", [])
-        except Exception:
-            return []
+        return cur_plan[0].get("market", []) if cur_plan[0] else []
 
     env = KaggricultureEnv(
         player_idx=0,
@@ -98,8 +103,8 @@ def run_wrapper(seed: int, episode_steps: int = 720) -> Tuple[List[dict], float]
 
     while not terminated:
         # Gọi planner với raw obs → farmer action
-        action = planner.decide(raw_obs)
-        farmer = action.get("farmer", ["PASS"])
+        cur_plan[0] = planner.decide(raw_obs)
+        farmer = cur_plan[0].get("farmer", ["PASS"])
         action_id = encode_farmer_action(farmer)
         decoded = decode_farmer_action(action_id)
 
@@ -126,16 +131,16 @@ def run_wrapper(seed: int, episode_steps: int = 720) -> Tuple[List[dict], float]
 
 # ─── Compare ──────────────────────────────────────────────────────────────────
 
-def compare_runs(seed: int, episode_steps: int = 720, verbose: bool = True) -> dict:
+def compare_runs(seed: int, episode_steps: int = 720, verbose: bool = True, planner_name: str = "goose_only") -> dict:
     """
     Chạy cả hai đường với cùng seed, so sánh action-by-action.
     """
     if verbose:
         print(f"\n{'='*60}")
-        print(f"SEED={seed}")
+        print(f"SEED={seed}  PLANNER={planner_name}")
 
-    direct_logs, direct_money = run_direct(seed, episode_steps)
-    wrapper_logs, wrapper_money = run_wrapper(seed, episode_steps)
+    direct_logs, direct_money = run_direct(seed, episode_steps, planner_name)
+    wrapper_logs, wrapper_money = run_wrapper(seed, episode_steps, planner_name)
 
     n_direct = len(direct_logs)
     n_wrapper = len(wrapper_logs)
@@ -180,6 +185,7 @@ def compare_runs(seed: int, episode_steps: int = 720, verbose: bool = True) -> d
 
     return {
         "seed": seed,
+        "planner": planner_name,
         "n_direct": n_direct,
         "n_wrapper": n_wrapper,
         "min_turns": min_turns,
@@ -195,7 +201,7 @@ def compare_runs(seed: int, episode_steps: int = 720, verbose: bool = True) -> d
 # ─── Main ────────────────────────────────────────────────────────────────────
 
 def main():
-    SEEDS = [42, 123, 777, 2024, 9999]
+    SEEDS = [10205, 42, 123, 777, 2024]
     EPISODE_STEPS = 720
 
     print("=" * 60)
@@ -205,16 +211,19 @@ def main():
     print("=" * 60)
 
     all_results = []
-    for seed in SEEDS:
-        r = compare_runs(seed, EPISODE_STEPS, verbose=True)
-        all_results.append(r)
+    # Plan 3.4: test cả Planner(goose_only) lẫn PlannerV1 (có chăn nuôi),
+    # yêu cầu 100.0% action match trên 5 seeds cho từng planner.
+    for planner_name in ("goose_only", "v1"):
+        for seed in SEEDS:
+            r = compare_runs(seed, EPISODE_STEPS, verbose=True, planner_name=planner_name)
+            all_results.append(r)
 
     # Summary
     print("\n" + "=" * 60)
     print("TONG KET")
     print("=" * 60)
-    print(f"{'Seed':<8} {'Turns':<8} {'Match%':<10} {'Mismatches':<12} {'LenMismatch':<14} {'Money_diff'}")
-    print("-" * 65)
+    print(f"{'Planner':<12} {'Seed':<8} {'Turns':<8} {'Match%':<10} {'Mismatches':<12} {'LenMismatch':<14} {'Money_diff'}")
+    print("-" * 78)
     total_turns = 0
     total_matches = 0
     total_mismatches = 0
@@ -224,25 +233,25 @@ def main():
         total_mismatches += len(r["mismatches"])
         len_flag = "YES" if r["length_mismatch"] else "no"
         print(
-            f"{r['seed']:<8} {r['min_turns']:<8} {r['match_rate']:<10.1f} "
+            f"{r['planner']:<12} {r['seed']:<8} {r['min_turns']:<8} {r['match_rate']:<10.1f} "
             f"{len(r['mismatches']):<12} {len_flag:<14} "
             f"${abs(r['direct_money']-r['wrapper_money']):.0f}"
         )
 
     overall_rate = total_matches / total_turns * 100 if total_turns > 0 else 0
-    print("-" * 65)
-    print(f"{'OVERALL':<8} {total_turns:<8} {overall_rate:<10.1f} {total_mismatches:<12}")
+    print("-" * 78)
+    print(f"{'OVERALL':<12} {'':<8} {total_turns:<8} {overall_rate:<10.1f} {total_mismatches:<12}")
 
     print("\n" + "=" * 60)
     if total_mismatches == 0 and not any(r["length_mismatch"] for r in all_results):
-        print("PASS: Wrapper khop 100% action-by-action voi direct run tren 5 seeds.")
+        print("PASS: Wrapper khop 100% action-by-action voi direct run tren 5 seeds x 2 planners.")
         print("PASS: Wrapper da duoc xac minh - san sang cho RL training.")
     else:
         print(f"FAIL: {total_mismatches} turn mismatches, {sum(1 for r in all_results if r['length_mismatch'])} length mismatches.")
         print("  -> Wrapper co bug, can debug truoc khi dung cho RL training.")
         for r in all_results:
             if r["mismatches"] or r["length_mismatch"]:
-                print(f"\n  === SEED {r['seed']} CHI TIET MISMATCH ===")
+                print(f"\n  === PLANNER={r['planner']} SEED {r['seed']} CHI TIET MISMATCH ===")
                 for m in r["mismatches"][:5]:
                     print(f"    Turn {m['turn']}: direct={m['direct_action']} vs wrapper={m['wrapper_action']}")
                 if r["length_mismatch"]:

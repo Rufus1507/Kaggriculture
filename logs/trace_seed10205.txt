@@ -1,0 +1,970 @@
+Direct Money: $10,782
+Wrapper Money: $4,156
+
+Turn  20: MATCH ['FEED']
+Turn  21: MATCH ['CARE']
+Turn  22: MATCH ['NORTH']
+Turn  23: MATCH ['PLANT', 'MELON']
+Turn  24: MATCH ['NORTH']
+Turn  25: MATCH ['SOUTH']
+Turn  26: MATCH ['PICKUP', 'WHEAT', 3]
+Turn  27: MATCH ['NORTH']
+Turn  28: MATCH ['FEED']
+Turn  29: MATCH ['NORTH']
+Turn  30: MATCH ['FEED']
+Turn  31: MATCH ['CARE']
+Turn  32: MATCH ['SOUTH']
+Turn  33: MATCH ['CARE']
+Turn  34: MATCH ['SOUTH']
+Turn  35: MATCH ['DROP']
+--- MISMATCH #1 at Turn 162 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['PICKUP', 'WHEAT', 3] (id=20) decoded=['PICKUP', 'WHEAT']
+--- MISMATCH #2 at Turn 163 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #3 at Turn 164 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['FEED'] (id=18) decoded=['FEED']
+--- MISMATCH #4 at Turn 165 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #5 at Turn 166 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['FEED'] (id=18) decoded=['FEED']
+--- MISMATCH #6 at Turn 168 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['PICKUP', 'WHEAT', 1] (id=20) decoded=['PICKUP', 'WHEAT']
+--- MISMATCH #7 at Turn 169 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #8 at Turn 170 ---
+  Direct : act=['PICKUP', 'GOOSE', 1] (id=21)
+  Wrapper: act=['FEED'] (id=18) decoded=['FEED']
+--- MISMATCH #9 at Turn 171 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #10 at Turn 173 ---
+  Direct : act=['PLACE', 'GOOSE'] (id=24)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #11 at Turn 174 ---
+  Direct : act=['CARE'] (id=17)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #12 at Turn 176 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #13 at Turn 177 ---
+  Direct : act=['PICKUP', 'WHEAT', 2] (id=20)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #14 at Turn 179 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #15 at Turn 180 ---
+  Direct : act=['FEED'] (id=18)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #16 at Turn 182 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #17 at Turn 183 ---
+  Direct : act=['PICKUP', 'GOOSE', 1] (id=21)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #18 at Turn 185 ---
+  Direct : act=['PLACE', 'GOOSE'] (id=24)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #19 at Turn 186 ---
+  Direct : act=['FEED'] (id=18)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #20 at Turn 187 ---
+  Direct : act=['CARE'] (id=17)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #21 at Turn 189 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #22 at Turn 190 ---
+  Direct : act=['PLANT', 'MELON'] (id=13)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #23 at Turn 191 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #24 at Turn 240 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['PICKUP', 'GOOSE', 1] (id=21) decoded=['PICKUP', 'GOOSE']
+--- MISMATCH #25 at Turn 241 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #26 at Turn 242 ---
+  Direct : act=['PLANT', 'MELON'] (id=13)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #27 at Turn 243 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['PLACE', 'GOOSE'] (id=24) decoded=['PLACE', 'GOOSE']
+--- MISMATCH #28 at Turn 244 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['CARE'] (id=17) decoded=['CARE']
+--- MISMATCH #29 at Turn 245 ---
+  Direct : act=['PLANT', 'MELON'] (id=13)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #30 at Turn 246 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #31 at Turn 247 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #32 at Turn 248 ---
+  Direct : act=['PLANT', 'MELON'] (id=13)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #33 at Turn 249 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #34 at Turn 251 ---
+  Direct : act=['PLANT', 'MELON'] (id=13)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #35 at Turn 252 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #36 at Turn 253 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #37 at Turn 254 ---
+  Direct : act=['PLANT', 'MELON'] (id=13)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #38 at Turn 255 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #39 at Turn 257 ---
+  Direct : act=['PLANT', 'STRAWBERRY'] (id=12)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #40 at Turn 258 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #41 at Turn 259 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #42 at Turn 260 ---
+  Direct : act=['PLANT', 'STRAWBERRY'] (id=12)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #43 at Turn 261 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #44 at Turn 262 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #45 at Turn 263 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #46 at Turn 264 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #47 at Turn 265 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #48 at Turn 266 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #49 at Turn 267 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #50 at Turn 269 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #51 at Turn 271 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #52 at Turn 273 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #53 at Turn 275 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #54 at Turn 276 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #55 at Turn 277 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #56 at Turn 278 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #57 at Turn 279 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #58 at Turn 280 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #59 at Turn 281 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #60 at Turn 282 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #61 at Turn 283 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #62 at Turn 284 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #63 at Turn 285 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #64 at Turn 286 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #65 at Turn 287 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #66 at Turn 289 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['DIG'] (id=7) decoded=['DIG']
+--- MISMATCH #67 at Turn 290 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #68 at Turn 292 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #69 at Turn 293 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #70 at Turn 294 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #71 at Turn 295 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #72 at Turn 296 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #73 at Turn 299 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #74 at Turn 300 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #75 at Turn 301 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #76 at Turn 302 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #77 at Turn 303 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #78 at Turn 304 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #79 at Turn 305 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #80 at Turn 306 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #81 at Turn 307 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #82 at Turn 308 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #83 at Turn 309 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #84 at Turn 310 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #85 at Turn 311 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #86 at Turn 326 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #87 at Turn 327 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #88 at Turn 328 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #89 at Turn 329 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #90 at Turn 330 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['PLANT', 'STRAWBERRY'] (id=12) decoded=['PLANT', 'STRAWBERRY']
+--- MISMATCH #91 at Turn 331 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #92 at Turn 332 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #93 at Turn 333 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['PLANT', 'STRAWBERRY'] (id=12) decoded=['PLANT', 'STRAWBERRY']
+--- MISMATCH #94 at Turn 334 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #95 at Turn 335 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #96 at Turn 351 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #97 at Turn 353 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #98 at Turn 354 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #99 at Turn 355 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #100 at Turn 356 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #101 at Turn 357 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['PLANT', 'CARROT'] (id=10) decoded=['PLANT', 'CARROT']
+--- MISMATCH #102 at Turn 358 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #103 at Turn 359 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #104 at Turn 375 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #105 at Turn 377 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #106 at Turn 378 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #107 at Turn 379 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #108 at Turn 380 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #109 at Turn 381 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #110 at Turn 382 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #111 at Turn 383 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['PLANT', 'CARROT'] (id=10) decoded=['PLANT', 'CARROT']
+--- MISMATCH #112 at Turn 399 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #113 at Turn 401 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #114 at Turn 402 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #115 at Turn 403 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #116 at Turn 404 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #117 at Turn 405 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #118 at Turn 406 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #119 at Turn 407 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['DIG'] (id=7) decoded=['DIG']
+--- MISMATCH #120 at Turn 423 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #121 at Turn 425 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #122 at Turn 426 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #123 at Turn 427 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #124 at Turn 428 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #125 at Turn 429 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #126 at Turn 430 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #127 at Turn 431 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #128 at Turn 447 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #129 at Turn 449 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #130 at Turn 450 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #131 at Turn 451 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #132 at Turn 452 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #133 at Turn 453 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['PLANT', 'MELON'] (id=13) decoded=['PLANT', 'MELON']
+--- MISMATCH #134 at Turn 454 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #135 at Turn 455 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #136 at Turn 471 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #137 at Turn 473 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #138 at Turn 474 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #139 at Turn 475 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #140 at Turn 476 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #141 at Turn 477 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #142 at Turn 478 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #143 at Turn 479 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['PLANT', 'STRAWBERRY'] (id=12) decoded=['PLANT', 'STRAWBERRY']
+--- MISMATCH #144 at Turn 494 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #145 at Turn 495 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #146 at Turn 496 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #147 at Turn 497 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #148 at Turn 498 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #149 at Turn 499 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #150 at Turn 500 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #151 at Turn 501 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #152 at Turn 502 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #153 at Turn 503 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['DIG'] (id=7) decoded=['DIG']
+--- MISMATCH #154 at Turn 509 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #155 at Turn 511 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #156 at Turn 512 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #157 at Turn 513 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #158 at Turn 514 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #159 at Turn 515 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #160 at Turn 516 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #161 at Turn 517 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #162 at Turn 519 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #163 at Turn 520 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #164 at Turn 521 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #165 at Turn 522 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #166 at Turn 523 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #167 at Turn 524 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #168 at Turn 525 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #169 at Turn 526 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #170 at Turn 527 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #171 at Turn 530 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #172 at Turn 531 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #173 at Turn 533 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #174 at Turn 534 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #175 at Turn 536 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #176 at Turn 538 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #177 at Turn 539 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #178 at Turn 540 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #179 at Turn 541 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #180 at Turn 543 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #181 at Turn 545 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #182 at Turn 546 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #183 at Turn 547 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #184 at Turn 548 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #185 at Turn 549 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #186 at Turn 550 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #187 at Turn 551 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #188 at Turn 554 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #189 at Turn 557 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #190 at Turn 559 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #191 at Turn 560 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #192 at Turn 561 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #193 at Turn 562 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #194 at Turn 563 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #195 at Turn 564 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #196 at Turn 565 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #197 at Turn 567 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #198 at Turn 568 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #199 at Turn 569 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #200 at Turn 570 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #201 at Turn 571 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #202 at Turn 572 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #203 at Turn 573 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #204 at Turn 574 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #205 at Turn 575 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #206 at Turn 578 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #207 at Turn 581 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #208 at Turn 583 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #209 at Turn 584 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #210 at Turn 585 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #211 at Turn 586 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #212 at Turn 587 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #213 at Turn 588 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #214 at Turn 589 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #215 at Turn 591 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #216 at Turn 593 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #217 at Turn 594 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #218 at Turn 595 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #219 at Turn 596 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #220 at Turn 597 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #221 at Turn 599 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #222 at Turn 602 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #223 at Turn 603 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #224 at Turn 605 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #225 at Turn 606 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #226 at Turn 608 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #227 at Turn 610 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #228 at Turn 612 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #229 at Turn 613 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #230 at Turn 614 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #231 at Turn 615 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #232 at Turn 616 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #233 at Turn 617 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #234 at Turn 618 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #235 at Turn 619 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #236 at Turn 620 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #237 at Turn 621 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #238 at Turn 622 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #239 at Turn 623 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #240 at Turn 624 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #241 at Turn 625 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #242 at Turn 626 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #243 at Turn 627 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #244 at Turn 628 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #245 at Turn 629 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #246 at Turn 630 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #247 at Turn 632 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #248 at Turn 633 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #249 at Turn 634 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #250 at Turn 635 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #251 at Turn 636 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #252 at Turn 637 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #253 at Turn 638 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['PLANT', 'CARROT'] (id=10) decoded=['PLANT', 'CARROT']
+--- MISMATCH #254 at Turn 639 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #255 at Turn 641 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['PLANT', 'CARROT'] (id=10) decoded=['PLANT', 'CARROT']
+--- MISMATCH #256 at Turn 642 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #257 at Turn 643 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #258 at Turn 644 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['PLANT', 'CARROT'] (id=10) decoded=['PLANT', 'CARROT']
+--- MISMATCH #259 at Turn 645 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #260 at Turn 646 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #261 at Turn 647 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #262 at Turn 649 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #263 at Turn 652 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #264 at Turn 653 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #265 at Turn 654 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #266 at Turn 655 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #267 at Turn 657 ---
+  Direct : act=['PLANT', 'WHEAT'] (id=9)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #268 at Turn 658 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #269 at Turn 659 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #270 at Turn 660 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #271 at Turn 661 ---
+  Direct : act=['PLANT', 'CARROT'] (id=10)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #272 at Turn 662 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #273 at Turn 664 ---
+  Direct : act=['PLANT', 'CARROT'] (id=10)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #274 at Turn 665 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #275 at Turn 666 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #276 at Turn 667 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #277 at Turn 668 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #278 at Turn 669 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #279 at Turn 670 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #280 at Turn 671 ---
+  Direct : act=['DIG'] (id=7)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #281 at Turn 673 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #282 at Turn 674 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #283 at Turn 678 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #284 at Turn 679 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #285 at Turn 682 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #286 at Turn 683 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #287 at Turn 684 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #288 at Turn 685 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #289 at Turn 686 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #290 at Turn 687 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #291 at Turn 688 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #292 at Turn 690 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #293 at Turn 691 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #294 at Turn 692 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['HARVEST'] (id=6) decoded=['HARVEST']
+--- MISMATCH #295 at Turn 693 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #296 at Turn 694 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #297 at Turn 695 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #298 at Turn 696 ---
+  Direct : act=['WEST'] (id=3)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #299 at Turn 697 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #300 at Turn 698 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #301 at Turn 699 ---
+  Direct : act=['WATER'] (id=5)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #302 at Turn 700 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #303 at Turn 702 ---
+  Direct : act=['HARVEST'] (id=6)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #304 at Turn 703 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['WATER'] (id=5) decoded=['WATER']
+--- MISMATCH #305 at Turn 705 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #306 at Turn 707 ---
+  Direct : act=['EAST'] (id=2)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #307 at Turn 708 ---
+  Direct : act=['DROP'] (id=8)
+  Wrapper: act=['SOUTH'] (id=1) decoded=['SOUTH']
+--- MISMATCH #308 at Turn 709 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #309 at Turn 710 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #310 at Turn 711 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['EAST'] (id=2) decoded=['EAST']
+--- MISMATCH #311 at Turn 712 ---
+  Direct : act=['SOUTH'] (id=1)
+  Wrapper: act=['DROP'] (id=8) decoded=['DROP']
+--- MISMATCH #312 at Turn 713 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #313 at Turn 714 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['DIG'] (id=7) decoded=['DIG']
+--- MISMATCH #314 at Turn 715 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['NORTH'] (id=0) decoded=['NORTH']
+--- MISMATCH #315 at Turn 716 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['DIG'] (id=7) decoded=['DIG']
+--- MISMATCH #316 at Turn 717 ---
+  Direct : act=['NORTH'] (id=0)
+  Wrapper: act=['WEST'] (id=3) decoded=['WEST']
+--- MISMATCH #317 at Turn 718 ---
+  Direct : act=['PASS'] (id=4)
+  Wrapper: act=['DIG'] (id=7) decoded=['DIG']

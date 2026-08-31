@@ -1,0 +1,28 @@
+Direct Money: $10,928 | Wrapper Money: $4,156
+
+*** FIRST DIVERGENCE AT TURN 73 ***
+  prices diff
+Direct Turn 73: {'turn': 73, 'farmer': ['SOUTH'], 'market': [['SELL', 'WHEAT', 3]], 'money': 1610.0, 'prices': {'WHEAT': 28, 'CARROT': 35, 'TOMATO': 60, 'STRAWBERRY': 139, 'MELON': 264, 'EGG': 50, 'MILK': 177, 'WOOL': 214, 'FERTILIZER': 100}, 'shed': {'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}, 'inv': [{}]}
+Wrapper Turn 73: {'turn': 73, 'farmer': ['SOUTH'], 'market': [['SELL', 'WHEAT', 3]], 'money': 1610.0, 'prices': {'WHEAT': 28, 'CARROT': 35, 'TOMATO': 60, 'STRAWBERRY': 137, 'MELON': 264, 'EGG': 50, 'MILK': 177, 'WOOL': 217, 'FERTILIZER': 100}, 'shed': {'WHEAT': 3, 'CARROT': 0, 'TOMATO': 0, 'STRAWBERRY': 0, 'MELON': 0, 'EGG': 0, 'MILK': 0, 'WOOL': 0, 'FERTILIZER': 2, 'GOOSE': 0, 'COW': 0, 'SHEEP': 0}, 'inv': [{}]}
+
+Turn 74:
+  prices diff
+Turn 75:
+  prices diff
+Turn 76:
+  prices diff
+Turn 77:
+  prices diff
+Turn 78:
+  money: D=1695.0 vs W=1694.0
+  prices diff
+Turn 79:
+  prices diff
+Turn 80:
+  money: D=1695.0 vs W=1694.0
+  prices diff
+Turn 81:
+  prices diff
+Turn 82:
+  money: D=1696.0 vs W=1694.0
+  prices diff

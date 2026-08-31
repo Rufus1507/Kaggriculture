@@ -326,7 +326,6 @@ class CropManager:
             dict {"buy_seed_now": float, "save_for_land": float}
             Giá trị cao hơn = nên chọn phương án đó.
         """
-        from agent.state import CROPS as _CROPS
         days_left = state.days_left
         money = state.money
 

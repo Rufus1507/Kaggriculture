@@ -1,0 +1,57 @@
+{
+  "phase": 3,
+  "status": "PASS",
+  "action_space": {
+    "num_actions": 27,
+    "ids_contiguous": true,
+    "duplicate_ids": 0
+  },
+  "encoder": {
+    "roundtrip_pass": true
+  },
+  "mask": {
+    "shape": [
+      27
+    ],
+    "dtype": "bool",
+    "deterministic": true,
+    "nonterminal_all_false_states": 0
+  },
+  "tests": {
+    "phase3_passed": 30,
+    "phase3_failed": 0,
+    "full_regression_passed": 12,
+    "full_regression_failed": 0
+  },
+  "expert_trajectory": {
+    "episodes": 60,
+    "transitions": 43140,
+    "invalid_actions": 0,
+    "invalid_action_rate": 0.0
+  },
+  "frequency": {
+    "FEED": 1.41,
+    "CARE": 1.21,
+    "PICKUP": 1.55,
+    "PLACE": 0.74,
+    "WATER": 19.68,
+    "HARVEST": 2.25,
+    "PLANT": 2.91,
+    "MOVEMENT": 66.60,
+    "PASS": 1.22,
+    "BUILD": 0.28,
+    "COLLECT_FERTILIZER": 0.28,
+    "DIG": 0.91,
+    "DROP": 0.95,
+    "total_percentage": 100.0
+  },
+  "exit_criteria": {
+    "feed_gt_zero": true,
+    "care_gt_zero": true,
+    "pickup_gt_zero": true,
+    "place_gt_zero": true,
+    "all_tests_pass": true,
+    "full_regression_pass": true,
+    "expert_invalid_actions_zero": true
+  }
+}

@@ -47,3 +47,4 @@ htmlcov/
 *.swo
 *~
 .DS_Store
+.codewhale/
